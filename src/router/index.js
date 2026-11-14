@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getAuth, normalizeRole } from '../utils/auth'
 import { updateMeta } from '../utils/seo'
+import { getCourseBySlug } from '../data/courseCatalog'
 import Home from "../pages/HomePage.vue"
 import DefaultBase from '../components/base/DefaultBase.vue'
 import About from "../pages/AboutPage.vue"
@@ -126,16 +127,6 @@ const routes = [
         meta: {
           title: 'Courses',
           description: 'Browse available courses and learning paths.'
-        }
-      },
-
-      {
-        path: '/courses/:slug',
-        name: 'ExploreCourse',
-        component: ExploreCoursePage,
-        meta: {
-          title: 'Course Detail',
-          description: 'Course details, syllabus, and enrollment information.'
         }
       },
 
@@ -650,13 +641,6 @@ const routes = [
     meta: { title: 'Error', description: 'An error occurred while processing your request.' }
   },
 
-  {
-    path: '/:pathMatch(.*)*',
-    name: 'NotFound',
-    component: ErrorPage,
-    meta: { title: 'Not Found', description: 'The page you are looking for does not exist.' }
-  },
-
   // website map
   {
     path: '/website-map',
@@ -704,9 +688,24 @@ const routes = [
       title: 'NumPy Course',
       description: 'Learn NumPy for efficient numerical computing and data manipulation in Python.'
     }
-  }
+  },
 
-  
+  {
+    path: '/courses/:slug',
+    name: 'ExploreCourse',
+    component: ExploreCoursePage,
+    meta: {
+      title: 'Course Details',
+      description: 'Explore course curriculum, outcomes, format and enrollment information at Educational Society.'
+    }
+  },
+
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: ErrorPage,
+    meta: { title: 'Not Found', description: 'The page you are looking for does not exist.' }
+  },
 ]
 
 const CheatSheetRoutes = [
@@ -769,11 +768,23 @@ router.beforeEach((to, from, next) => {
 
 // Update document head meta after each navigation
 router.afterEach((to) => {
-  try {
-    updateMeta(to.meta || {});
-  } catch (e) {
-    // fail silently
-  }
+  const slug = to.params.slug || to.path.split('/').filter(Boolean).pop()
+  const course = to.path.startsWith('/courses/') ? getCourseBySlug(slug) : null
+  const title = course?.title || to.meta?.title
+  const description = course?.description || to.meta?.description
+  const breadcrumbs = to.path === '/' ? [] : [{ name: 'Courses', path: '/courses' }]
+  if (course) breadcrumbs.push({ name: course.title, path: to.path })
+  updateMeta({
+    ...to.meta,
+    robots: to.meta?.requiresAuth || ['/login', '/signup', '/forgot/password'].includes(to.path)
+      ? 'noindex,nofollow'
+      : to.meta?.robots,
+    title,
+    description,
+    path: to.path,
+    course,
+    breadcrumbs: course ? breadcrumbs : undefined,
+  })
 });
 
 

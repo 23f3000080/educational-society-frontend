@@ -1,54 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.educationalsociety.in</loc>
-  </url>
-  
-  <url>
-    <loc>https://www.educationalsociety.in/about</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/contact</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses/web-development-bootcamp</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses/python-course</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses/sql-course</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses/deep-learning-course</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/courses/numpy-course</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/grade-calculator</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/python-compiler</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/game-zone</loc>
-  </url>
-
-  <url>
-    <loc>https://www.educationalsociety.in/terms</loc>
-  </url>
+  <url><loc>https://educationalsociety.in/</loc></url>
+  <url><loc>https://educationalsociety.in/about</loc></url>
+  <url><loc>https://educationalsociety.in/courses</loc></url>
+  <url><loc>https://educationalsociety.in/contact</loc></url>
+  <url><loc>https://educationalsociety.in/careers</loc></url>
+  <url><loc>https://educationalsociety.in/courses/python-course</loc></url>
+  <url><loc>https://educationalsociety.in/courses/web-development-bootcamp</loc></url>
+  <url><loc>https://educationalsociety.in/courses/sql-course</loc></url>
+  <url><loc>https://educationalsociety.in/courses/deep-learning-course</loc></url>
+  <url><loc>https://educationalsociety.in/courses/numpy-course</loc></url>
+  <url><loc>https://educationalsociety.in/grade-calculator</loc></url>
+  <url><loc>https://educationalsociety.in/python-compiler</loc></url>
+  <url><loc>https://educationalsociety.in/game-zone</loc></url>
 </urlset>
