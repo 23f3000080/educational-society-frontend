@@ -1,5 +1,9 @@
 <template>
-  <div class="overflow-x-hidden">
+  <div class="overflow-x-clip">
+    <router-link to="/bootcamp" class="bootcamp-promo" aria-label="Register for the free 7 days coding bootcamp">
+      <span>Start Your Coding Journey – Join Our <strong>FREE 7 Days Coding Bootcamp!</strong></span>
+      <b class="bootcamp-register-button">Register Now →</b>
+    </router-link>
     <!-- Hero Section (3D style) -->
     <section class="relative min-h-screen flex items-center cred-hero-bg overflow-hidden">
       <!-- Premium Background Pattern -->
@@ -1408,6 +1412,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.bootcamp-promo{position:relative;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px;min-height:52px;padding:10px 20px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#0891b2);background-size:200% 100%;color:white;text-decoration:none;text-align:center;font-size:14px;animation:bootcamp-promo-gradient 5s ease infinite;transition:filter .25s ease}.bootcamp-promo:hover{filter:brightness(1.12)}.bootcamp-register-button{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(255,255,255,.1);box-shadow:0 0 0 0 rgba(255,255,255,.35);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}.bootcamp-register-button::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-180%) skewX(-18deg);animation:bootcamp-button-shine 2.8s ease-in-out infinite}.bootcamp-promo:hover .bootcamp-register-button{transform:translateY(-2px) scale(1.03);background:rgba(255,255,255,.2);box-shadow:0 0 18px rgba(255,255,255,.4)}.bootcamp-promo:active .bootcamp-register-button{transform:translateY(0) scale(.98)}.bootcamp-promo:focus-visible{outline:3px solid #fef08a;outline-offset:3px}@keyframes bootcamp-promo-gradient{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes bootcamp-button-shine{0%,45%{transform:translateX(-180%) skewX(-18deg)}70%,100%{transform:translateX(420%) skewX(-18deg)}}@media(max-width:640px){.bootcamp-promo{flex-direction:column;gap:6px}}@media(prefers-reduced-motion:reduce){.bootcamp-promo{animation:none}.bootcamp-register-button::after{animation:none}}
 .hero-3d-bg {
   background: radial-gradient(circle at 15% 20%, #fff4d6 0%, #ffe4cf 28%, #caefe8 62%, #9fe0df 100%);
 }

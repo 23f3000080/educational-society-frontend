@@ -143,10 +143,10 @@ const jobs = [
     title: 'Content Creator & Video Editor Intern',
     location: 'Remote',
     type: 'Internship',
-    lastDate: '2026-11-20',
+    lastDate: '2026-12-19',
     description: "We are looking for a creative, responsible, and enthusiastic Content Creator & Video Editor Intern who can help us build our digital presence and transform educational lessons into engaging visual content.",
     applicationUrl: 'https://forms.gle/F6oz12bDkjx3JKx88',
-    jdUrl: 'https://drive.google.com/file/d/1F4V9rs6tir2UnWdamUm9OETD_zDleJgN/view?usp=sharing'
+    jdUrl: 'https://docs.google.com/document/d/1f2ZfiHc7yqSGc_fXwTooD1ARE71g6rb65zcUzDP8jqs/edit?usp=sharing'
   },
 ]
 

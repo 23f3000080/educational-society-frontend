@@ -178,7 +178,7 @@
 
               <!-- Profile Dropdown Menu -->
               <div v-show="showProfileDropdown" ref="profileDropdown"
-                class="absolute right-0 mt-2 w-64 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-50 animate-fade-in backdrop-blur-sm bg-white/95 dark:bg-gray-900/95">
+                class="absolute right-0 mt-2 max-h-[calc(100vh-5rem)] w-64 overflow-y-auto rounded-xl border border-gray-200 bg-white/95 py-2 shadow-xl backdrop-blur-sm dark:border-gray-700 dark:bg-gray-900/95 z-50 animate-fade-in">
                 <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
                   <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ userName }}</p>
                   <p class="text-sm text-gray-500 dark:text-gray-400 truncate">{{ userEmail }}</p>
@@ -212,6 +212,15 @@
 
                     <svg v-else-if="item.name === 'Management'" class="w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 20h12M8 16V8a4 4 0 118 0v8M7 16h10" />
+                    </svg>
+
+                    <svg v-else-if="item.name === 'Bootcamp Management'" class="w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.083 12.083 0 0118 20.5M12 14l-6.16-3.422A12.083 12.083 0 006 20.5M12 14v6.5" />
+                    </svg>
+
+                    <svg v-else-if="item.name === 'Chatbot Management'" class="w-4 h-4 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h5m-8 6 1.5-3A8 8 0 1118 18H8z" />
                     </svg>
 
                     <span>{{ item.name }}</span>
@@ -264,7 +273,7 @@
       leave-active-class="transition-all duration-200 ease-in" 
       enter-from-class="opacity-0 -translate-y-4"
       leave-to-class="opacity-0 -translate-y-4">
-      <div v-if="mobileMenuOpen" class="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg">
+      <div v-if="mobileMenuOpen" class="md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900">
         <div class="px-4 py-3 space-y-1">
           <!-- Mobile Navigation Links -->
           <div v-for="item in navItems" :key="item.name">
@@ -407,6 +416,15 @@
 
                   <svg v-else-if="item.name === 'Management'" class="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 20h12M8 16V8a4 4 0 118 0v8M7 16h10" />
+                  </svg>
+
+                  <svg v-else-if="item.name === 'Bootcamp Management'" class="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.083 12.083 0 0118 20.5M12 14l-6.16-3.422A12.083 12.083 0 006 20.5M12 14v6.5" />
+                  </svg>
+
+                  <svg v-else-if="item.name === 'Chatbot Management'" class="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h5m-8 6 1.5-3A8 8 0 1118 18H8z" />
                   </svg>
 
                   <span>{{ item.name }}</span>
@@ -645,6 +663,8 @@ const navItems = [
 
 const profileMenu = [
   { name: "Profile", path: "/admin/profile", icon: "profile" },
+  { name: "Bootcamp Management", path: "/admin/bootcamps", icon: "bootcamp" },
+  { name: "Chatbot Management", path: "/admin/chatbot", icon: "chatbot" },
   { name: "Settings", path: "/admin/settings", icon: "settings" },
   { name: "Management", path: "/admin/management", icon: "management" },
   { name: "Audit Trail", path: "/admin/audit", icon: "audit" },

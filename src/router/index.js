@@ -74,6 +74,10 @@ import scheduleMaker from '../components/base/scheduleMaker.vue'
 import badgeStudio from '../components/base/badgeStudio.vue'
 import idCardGenerator from '../components/base/idCardGenerator.vue'
 import DevelopmentCompiler from '../components/base/develpmentCompiler.vue'
+import BootcampPage from '../pages/BootcampPage.vue'
+import BootcampSuccessPage from '../pages/BootcampSuccessPage.vue'
+import AdminBootcampManagement from '../pages/admin_temp/AdminBootcampManagement.vue'
+import AdminChatbotPage from '../pages/admin_temp/AdminChatbotPage.vue'
 
 const routes = [
   {
@@ -128,6 +132,24 @@ const routes = [
           title: 'Courses',
           description: 'Browse available courses and learning paths.'
         }
+      },
+
+      {
+        path: '/bootcamp',
+        name: 'Bootcamp',
+        component: BootcampPage,
+        meta: {
+          title: 'Free 7 Days Coding Bootcamp | Learn Python & Web Development',
+          description: 'Join Educational Society\'s free 7-day online coding bootcamp. Learn Python, HTML, CSS, JavaScript, and coding fundamentals through practical learning.',
+          canonical: 'https://educationalsociety.in/bootcamp'
+        }
+      },
+
+      {
+        path: '/bootcamp/success',
+        name: 'BootcampSuccess',
+        component: BootcampSuccessPage,
+        meta: { title: 'Bootcamp Registration Successful', robots: 'noindex,nofollow' }
       },
 
       {
@@ -444,6 +466,24 @@ const routes = [
           title: 'Admin Courses',
           description: 'Manage courses and their details.'
          }
+      },
+      {
+        path: '/admin/bootcamps',
+        name: 'AdminBootcampManagement',
+        component: AdminBootcampManagement,
+        meta: { requiresAuth: true, role: 'admin',
+          title: 'Bootcamp Management',
+          description: 'Create bootcamps and manage registrations.'
+        }
+      },
+      {
+        path: '/admin/chatbot',
+        name: 'AdminChatbot',
+        component: AdminChatbotPage,
+        meta: { requiresAuth: true, role: 'admin',
+          title: 'Chatbot Management',
+          description: 'Review EduAssist usage and manage its knowledge documents.'
+        }
       },
       {
         path: '/admin/courses/:id',
