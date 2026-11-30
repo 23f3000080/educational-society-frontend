@@ -59,6 +59,8 @@ import CertificateGeneratorPage from '../pages/admin_temp/CertificateGeneratorPa
 
 import MyCertificates from '../pages/student_temp/MyCertificates.vue'
 import CertificateVerify from '../pages/CertificateVerify.vue'
+import CredentialVerify from '../pages/CredentialVerify.vue'
+import CredentialManagementPage from '../pages/admin_temp/CredentialManagementPage.vue'
 
 import AssignmentSubmissions from '../pages/admin_temp/AssignmentSubmissions.vue'
 import Assignment from '../pages/admin_temp/Assignment.vue'
@@ -230,6 +232,12 @@ const routes = [
         name: 'CertificateVerify',
         component: CertificateVerify,
         meta: { title: 'Verify Certificate', description: 'Verify the authenticity of a certificate issued by Educational Society.' }
+      },
+      {
+        path: '/verify-credential/:token?',
+        name: 'CredentialVerify',
+        component: CredentialVerify,
+        meta: { title: 'Verify Credential', description: 'Verify an internship, job, certificate or other credential.' }
       },
 
       {
@@ -630,6 +638,12 @@ const routes = [
           title: 'Admin Certificates',
           description: 'Manage certificates and their details.'
          }
+      },
+      {
+        path: '/admin/credentials',
+        name: 'AdminCredentials',
+        component: CredentialManagementPage,
+        meta: { requiresAuth: true, role: 'admin', title: 'Credential Verification' }
       },
       // assignment management routes
       {
