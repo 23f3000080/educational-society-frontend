@@ -220,6 +220,13 @@
         <div class="flex gap-3 mb-6">
           <div id="google-signup-button" class="flex-1"></div>
         </div>
+        <p v-if="googleSignupLoading" role="status" aria-live="polite" class="-mt-4 mb-5 flex items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+          <svg class="h-4 w-4 animate-spin text-purple-600" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          Creating your account...
+        </p>
 
         <div class="flex items-center my-6">
           <div class="grow h-px bg-gray-200 dark:bg-gray-700"></div>
@@ -274,34 +281,61 @@
               <button 
                 type="button" 
                 @click="sendOtp" 
-                :disabled="otpSent || !email"
+                :disabled="otpSent || !email || !!otpAction"
+                :aria-busy="otpAction === 'send'"
                 class="px-4 py-3 rounded-xl text-white font-medium bg-gradient-to-r from-purple-500 to-pink-500 hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
               >
-                {{ otpSent ? "Sent ✓" : "Verify" }}
+                <span v-if="otpAction === 'send'" class="inline-flex items-center gap-2">
+                  <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  Sending...
+                </span>
+                <span v-else>{{ otpSent ? "Sent ✓" : "Send code" }}</span>
               </button>
             </div>
 
             <!-- OTP input -->
-            <div v-if="otpSent && !emailVerified" class="mt-3 flex gap-2">
+            <div v-if="otpSent && !emailVerified" class="mt-3 flex gap-2" :aria-busy="otpAction === 'verify'">
               <input 
                 type="text" 
-                placeholder="Enter OTP" 
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="6-digit code" 
                 v-model="otp"
-                class="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-xl shadow-sm focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50/50 dark:bg-gray-800/50 text-gray-900 dark:text-white transition-all duration-200"
+                @input="onOtpInput"
+                :disabled="!!otpAction"
+                class="flex-1 min-w-0 px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-xl shadow-sm focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50/50 dark:bg-gray-800/50 text-gray-900 dark:text-white transition-all duration-200 disabled:opacity-60"
               />
               <button 
                 type="button" 
                 @click="verifyOtp"
-                class="px-4 py-3 rounded-xl text-white font-medium bg-green-500 hover:bg-green-600 transition-all duration-300"
+                :disabled="!!otpAction || otp.length !== 6"
+                :aria-busy="otpAction === 'verify'"
+                class="px-4 py-3 rounded-xl text-white font-medium bg-green-500 hover:bg-green-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
               >
-                Verify
+                <span v-if="otpAction === 'verify'" class="inline-flex items-center gap-2">
+                  <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  Checking...
+                </span>
+                <span v-else>Verify</span>
               </button>
             </div>
             
             <div v-if="otpSent && !emailVerified" class="mt-2 text-sm">
-              <button type="button" @click="sendOtp" :disabled="resendTimer > 0"
-                class="text-purple-500 hover:text-purple-600 transition-colors disabled:opacity-50">
-                Resend OTP
+              <button type="button" @click="resendOtp" :disabled="resendTimer > 0 || !!otpAction"
+                :aria-busy="otpAction === 'resend'"
+                class="inline-flex items-center gap-1.5 text-purple-500 hover:text-purple-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg v-if="otpAction === 'resend'" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                {{ otpAction === 'resend' ? 'Resending...' : 'Resend code' }}
               </button>
               <span v-if="resendTimer > 0" class="text-gray-500 ml-2">
                 ({{ resendTimer }}s)
@@ -409,6 +443,7 @@
           <button
             type="submit"
             :disabled="isLoading"
+            :aria-busy="isLoading"
             class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
           >
             <span v-if="!isLoading">
@@ -511,9 +546,17 @@
               type="button"
               @click="submitGooglePassword"
               :disabled="googlePasswordLoading"
+              :aria-busy="googlePasswordLoading"
               class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-3 font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/25 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {{ googlePasswordLoading ? 'Saving...' : 'Set Password' }}
+              <span v-if="googlePasswordLoading" class="inline-flex items-center justify-center gap-2">
+                <svg class="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                Saving...
+              </span>
+              <span v-else>Set Password</span>
             </button>
           </div>
         </div>
@@ -523,7 +566,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, onUnmounted, computed } from "vue";
 import api from "../../services/axios.js";
 import { useRouter } from "vue-router";
 
@@ -536,6 +579,7 @@ const passwordFocused = ref(false);
 const otp = ref("");
 const otpSent = ref(false);
 const emailVerified = ref(false);
+const otpAction = ref("");
 const resendTimer = ref(0);
 let timerInterval = null;
 
@@ -548,6 +592,7 @@ const isLoading = ref(false);
 const showSetPasswordModal = ref(false);
 const showGooglePassword = ref(false);
 const showGoogleConfirmPassword = ref(false);
+const googleSignupLoading = ref(false);
 const googlePassword = ref("");
 const googleConfirmPassword = ref("");
 const googlePasswordLoading = ref(false);
@@ -595,36 +640,68 @@ const clearMessage = () => {
 };
 
 const startResendTimer = () => {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
   resendTimer.value = 60;
   timerInterval = setInterval(() => {
     resendTimer.value--;
     if (resendTimer.value <= 0) {
       clearInterval(timerInterval);
+      timerInterval = null;
     }
   }, 1000);
 };
 
-const sendOtp = async () => {
+const requestOtp = async (action) => {
+  if (otpAction.value || emailVerified.value) return;
+  if (action === "resend" && resendTimer.value > 0) return;
+  if (!email.value.trim()) {
+    showMessage("Please enter your email address", "error");
+    return;
+  }
+
+  otpAction.value = action;
   try {
-    const res = await api.post("/api/auth/send-email-otp", { email: email.value });
+    const res = await api.post("/api/auth/send-email-otp", { email: email.value.trim() });
     otpSent.value = true;
+    otp.value = "";
     startResendTimer();
     showMessage(res.data.message, "success");
   } catch (error) {
     showMessage(error.response?.data?.error || "Failed to send OTP", "error");
+  } finally {
+    otpAction.value = "";
   }
 };
 
+const sendOtp = () => requestOtp("send");
+const resendOtp = () => requestOtp("resend");
+
+const onOtpInput = (event) => {
+  otp.value = event.target.value.replace(/\D/g, "").slice(0, 6);
+};
+
 const verifyOtp = async () => {
+  if (otpAction.value || !/^\d{6}$/.test(otp.value)) {
+    if (!/^\d{6}$/.test(otp.value)) {
+      showMessage("Enter the complete 6-digit code", "error");
+    }
+    return;
+  }
+
+  otpAction.value = "verify";
   try {
     const res = await api.post("/api/auth/verify-email-otp", {
-      email: email.value,
+      email: email.value.trim(),
       otp: otp.value,
     });
     emailVerified.value = true;
     showMessage(res.data.message || "Email verified successfully", "success");
   } catch (error) {
     showMessage(error.response?.data?.error || "Invalid OTP", "error");
+  } finally {
+    otpAction.value = "";
   }
 };
 
@@ -673,7 +750,7 @@ const registerUser = async () => {
 };
 
 const handleGoogleSignUp = async (response) => {
-  isLoading.value = true;
+  googleSignupLoading.value = true;
   googlePasswordError.value = "";
   try {
     if (!response?.credential) {
@@ -702,7 +779,7 @@ const handleGoogleSignUp = async (response) => {
       showMessage(errorMessage, "error");
     }
   } finally {
-    isLoading.value = false;
+    googleSignupLoading.value = false;
   }
 };
 
@@ -784,6 +861,12 @@ onMounted(() => {
   };
   
   document.head.appendChild(script);
+});
+
+onUnmounted(() => {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
 });
 </script>
 

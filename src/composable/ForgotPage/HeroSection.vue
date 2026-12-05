@@ -34,8 +34,8 @@
               <p class="mt-1 text-xs text-cyan-50/80">Digit code</p>
             </div>
             <div class="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
-              <p class="text-2xl font-black">10m</p>
-              <p class="mt-1 text-xs text-cyan-50/80">Expiry</p>
+              <p class="text-2xl font-black">5m</p>
+              <p class="mt-1 text-xs text-cyan-50/80">Code expiry</p>
             </div>
           </div>
         </div>
@@ -73,7 +73,7 @@
             </div>
 
             <transition name="slide-down">
-              <div v-if="message" class="mb-6 flex items-center justify-between rounded-2xl p-4 shadow-sm backdrop-blur-sm" :class="messageClass">
+              <div v-if="message" role="status" aria-live="polite" class="mb-6 flex items-center justify-between rounded-2xl p-4 shadow-sm backdrop-blur-sm" :class="messageClass">
                 <div class="flex items-center">
                   <svg v-if="messageType === 'success'" xmlns="http://www.w3.org/2000/svg" class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -134,6 +134,7 @@
                       v-model="formData.email"
                       placeholder="you@example.com"
                       required
+                      :disabled="loading"
                       class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pl-12 text-slate-900 shadow-sm transition-all duration-200 placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
                       :class="{ 'border-red-500 ring-2 ring-red-500/20': errors.email }"
                       @keyup.enter="sendResetCode"
@@ -155,9 +156,10 @@
                 <button
                   @click="sendResetCode"
                   :disabled="loading"
+                  :aria-busy="loadingAction === 'send-code'"
                   class="w-full rounded-2xl bg-linear-to-r from-[#073b4c] via-[#0f766e] to-[#0ea5a6] py-3.5 text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                 >
-                  <span v-if="loading" class="flex items-center justify-center">
+                  <span v-if="loadingAction === 'send-code'" class="flex items-center justify-center">
                     <svg class="mr-2 h-5 w-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -201,6 +203,9 @@
                       @paste="onCodePaste"
                       type="text"
                       maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      :disabled="loading"
                       class="h-14 w-12 rounded-2xl border-2 border-slate-200 bg-white text-center text-2xl font-bold text-slate-900 shadow-sm transition-all duration-200 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:h-16 sm:w-14 sm:text-3xl"
                       :class="{ 'border-cyan-500 ring-2 ring-cyan-500/10': verificationCode[n-1] }"
                       :ref="el => codeInputs[n-1] = el"
@@ -223,6 +228,7 @@
                 <div class="flex flex-col gap-3 sm:flex-row">
                   <button
                     @click="currentStep = 0"
+                    :disabled="loading"
                     class="flex-1 rounded-2xl border-2 border-slate-200 py-3.5 font-medium text-slate-700 transition-all duration-200 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
                   >
                     Back
@@ -230,9 +236,10 @@
                   <button
                     @click="verifyResetCode"
                     :disabled="loading || verificationCode.join('').length !== 6"
+                    :aria-busy="loadingAction === 'verify-code'"
                     class="flex-1 rounded-2xl bg-linear-to-r from-[#073b4c] via-[#0f766e] to-[#0ea5a6] py-3.5 font-medium text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 focus:outline-none focus:ring-4 focus:ring-cyan-500/20"
                   >
-                    <span v-if="loading" class="flex items-center justify-center">
+                    <span v-if="loadingAction === 'verify-code'" class="flex items-center justify-center">
                       <svg class="mr-2 h-5 w-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -246,13 +253,18 @@
                 <div class="border-t border-slate-100 pt-4 text-center dark:border-slate-800">
                   <button
                     @click="resendCode"
-                    :disabled="resendCooldown > 0"
+                    :disabled="loading || resendCooldown > 0"
+                    :aria-busy="loadingAction === 'resend-code'"
                     class="inline-flex items-center text-sm font-medium text-cyan-700 transition-colors hover:text-cyan-900 disabled:cursor-not-allowed disabled:text-slate-400 dark:text-cyan-400 dark:hover:text-cyan-300"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg v-if="loadingAction === 'resend-code'" xmlns="http://www.w3.org/2000/svg" class="mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    {{ resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend code' }}
+                    {{ loadingAction === 'resend-code' ? 'Sending code...' : resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend code' }}
                   </button>
                 </div>
               </div>
@@ -280,6 +292,7 @@
                       v-model="formData.new_password"
                       placeholder="Enter new password"
                       required
+                      :disabled="loading"
                       class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pl-12 pr-12 text-slate-900 shadow-sm transition-all duration-200 placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
                       :class="{ 'border-red-500 ring-2 ring-red-500/20': errors.new_password }"
                     />
@@ -313,6 +326,7 @@
                       v-model="formData.confirm_password"
                       placeholder="Confirm new password"
                       required
+                      :disabled="loading"
                       class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pl-12 pr-12 text-slate-900 shadow-sm transition-all duration-200 placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
                       :class="{ 'border-red-500 ring-2 ring-red-500/20': errors.confirm_password }"
                     />
@@ -338,6 +352,7 @@
                 <div class="flex flex-col gap-3 sm:flex-row">
                   <button
                     @click="currentStep = 1"
+                    :disabled="loading"
                     class="flex-1 rounded-2xl border-2 border-slate-200 py-3.5 font-medium text-slate-700 transition-all duration-200 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
                   >
                     Back
@@ -345,9 +360,10 @@
                   <button
                     @click="resetPassword"
                     :disabled="loading"
+                    :aria-busy="loadingAction === 'reset-password'"
                     class="flex-1 rounded-2xl bg-linear-to-r from-[#073b4c] via-[#0f766e] to-[#0ea5a6] py-3.5 font-medium text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                   >
-                    <span v-if="loading" class="flex items-center justify-center">
+                    <span v-if="loadingAction === 'reset-password'" class="flex items-center justify-center">
                       <svg class="mr-2 h-5 w-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -385,11 +401,13 @@ const router = useRouter()
 // State
 const currentStep = ref(0)
 const loading = ref(false)
+const loadingAction = ref('')
 const message = ref('')
 const messageType = ref('') // 'success' or 'error'
 const showNewPassword = ref(false)
 const showConfirmPassword = ref(false)
-const countdown = ref(600) // 10 minutes in seconds
+const OTP_EXPIRY_SECONDS = 5 * 60
+const countdown = ref(OTP_EXPIRY_SECONDS)
 const resendCooldown = ref(0)
 const verificationCode = ref(['', '', '', '', '', ''])
 const codeInputs = ref([])
@@ -402,6 +420,7 @@ const formData = ref({
 })
 
 const errors = ref({})
+let resendCooldownInterval = null
 
 // Step titles
 const stepTitles = ref([
@@ -493,6 +512,7 @@ const onCodePaste = (event) => {
 
 // API calls
 const sendResetCode = async () => {
+  if (loading.value) return
   errors.value = {}
   
   if (!formData.value.email) {
@@ -508,6 +528,7 @@ const sendResetCode = async () => {
   }
   
   loading.value = true
+  loadingAction.value = 'send-code'
   
   try {
     const { data } = await api.post('/api/auth/forgot-password', {
@@ -529,10 +550,12 @@ const sendResetCode = async () => {
     showMessage(errorMessage, 'error')
   } finally {
     loading.value = false
+    loadingAction.value = ''
   }
 }
 
 const verifyResetCode = async () => {
+  if (loading.value) return
   errors.value = {}
   
   const code = verificationCode.value.join('')
@@ -542,6 +565,7 @@ const verifyResetCode = async () => {
   }
   
   loading.value = true
+  loadingAction.value = 'verify-code'
   
   try {
     const { data } = await api.post('/api/auth/verify-reset-code', {
@@ -558,10 +582,12 @@ const verifyResetCode = async () => {
     showMessage(errorMessage, 'error')
   } finally {
     loading.value = false
+    loadingAction.value = ''
   }
 }
 
 const resetPassword = async () => {
+  if (loading.value) return
   errors.value = {}
   
   // Validation
@@ -580,6 +606,7 @@ const resetPassword = async () => {
   if (Object.keys(errors.value).length > 0) return
   
   loading.value = true
+  loadingAction.value = 'reset-password'
   
   try {
     await api.post('/api/auth/reset-password', {
@@ -599,13 +626,15 @@ const resetPassword = async () => {
     showMessage(errorMessage, 'error')
   } finally {
     loading.value = false
+    loadingAction.value = ''
   }
 }
 
 const resendCode = async () => {
-  if (resendCooldown.value > 0) return
+  if (loading.value || resendCooldown.value > 0) return
   
   loading.value = true
+  loadingAction.value = 'resend-code'
   
   try {
     const { data } = await api.post('/api/auth/forgot-password', {
@@ -615,13 +644,17 @@ const resendCode = async () => {
     if (data?.message) {
       showMessage('Reset code resent to your email', 'success')
       resendCooldown.value = 60 // 60 seconds cooldown
-      countdown.value = 600 // Reset to 10 minutes
+      startCountdown()
       
       // Start cooldown timer
-      const cooldownInterval = setInterval(() => {
+      if (resendCooldownInterval) {
+        clearInterval(resendCooldownInterval)
+      }
+      resendCooldownInterval = setInterval(() => {
         resendCooldown.value--
         if (resendCooldown.value <= 0) {
-          clearInterval(cooldownInterval)
+          clearInterval(resendCooldownInterval)
+          resendCooldownInterval = null
         }
       }, 1000)
     }
@@ -630,6 +663,7 @@ const resendCode = async () => {
     showMessage(errorMessage, 'error')
   } finally {
     loading.value = false
+    loadingAction.value = ''
   }
 }
 
@@ -637,7 +671,7 @@ const resendCode = async () => {
 let countdownInterval = null
 
 const startCountdown = () => {
-  countdown.value = 600
+  countdown.value = OTP_EXPIRY_SECONDS
   
   if (countdownInterval) {
     clearInterval(countdownInterval)
@@ -668,6 +702,9 @@ onMounted(() => {
 onUnmounted(() => {
   if (countdownInterval) {
     clearInterval(countdownInterval)
+  }
+  if (resendCooldownInterval) {
+    clearInterval(resendCooldownInterval)
   }
 })
 </script>
