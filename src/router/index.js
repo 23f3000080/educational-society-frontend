@@ -80,6 +80,9 @@ import BootcampPage from '../pages/BootcampPage.vue'
 import BootcampSuccessPage from '../pages/BootcampSuccessPage.vue'
 import AdminBootcampManagement from '../pages/admin_temp/AdminBootcampManagement.vue'
 import AdminChatbotPage from '../pages/admin_temp/AdminChatbotPage.vue'
+import EmployeeLoginPage from '../pages/EmployeeLoginPage.vue'
+import EmployeePortalPage from '../pages/EmployeePortalPage.vue'
+import AdminHRPage from '../pages/admin_temp/AdminHRPage.vue'
 
 const routes = [
   {
@@ -689,6 +692,71 @@ const routes = [
   },
 
   {
+    path: '/employee/login',
+    name: 'EmployeeLogin',
+    component: EmployeeLoginPage,
+    meta: { title: 'Employee Login', description: 'Sign in to the Educational Society employee portal.' }
+  },
+  {
+    path: '/employee/forgot-password',
+    name: 'EmployeeForgotPassword',
+    component: EmployeeLoginPage,
+    meta: { title: 'Employee Password Recovery' }
+  },
+  {
+    path: '/employee/reset-password',
+    name: 'EmployeeResetPassword',
+    component: EmployeeLoginPage,
+    meta: { title: 'Reset Employee Password' }
+  },
+  {
+    path: '/employee/activate',
+    name: 'EmployeeActivate',
+    component: EmployeeLoginPage,
+    meta: { title: 'Activate Employee Account' }
+  },
+  ...['dashboard', 'attendance', 'leaves', 'queries', 'profile', 'notifications', 'settings'].map((section) => ({
+    path: `/employee/${section}`,
+    name: `Employee${section[0].toUpperCase()}${section.slice(1)}`,
+    component: EmployeePortalPage,
+    meta: {
+      requiresAuth: true,
+      role: ['employee', 'intern'],
+      loginPath: '/employee/login',
+      title: `Employee ${section}`,
+    },
+  })),
+  ...[
+    'dashboard',
+    'employees',
+    'attendance',
+    'attendance-corrections',
+    'leaves',
+    'queries',
+    'holidays',
+    'settings',
+    'reports',
+    'audit-logs',
+  ].map((section) => ({
+    path: `/admin/hr/${section}`,
+    name: `AdminHR${section.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase())}`,
+    component: AdminHRPage,
+    meta: { requiresAuth: true, role: ['admin', 'hr_admin'], title: `HR ${section}` },
+  })),
+  {
+    path: '/admin/hr/employees/create',
+    name: 'AdminHREmployeeCreate',
+    component: AdminHRPage,
+    meta: { requiresAuth: true, role: ['admin', 'hr_admin'], title: 'Create HR employee' },
+  },
+  {
+    path: '/admin/hr/employees/:id',
+    name: 'AdminHREmployeeDetail',
+    component: AdminHRPage,
+    meta: { requiresAuth: true, role: ['admin', 'hr_admin'], title: 'HR employee details' },
+  },
+
+  {
     path: '/error',
     name: 'ErrorPage',
     component: ErrorPage,
@@ -789,14 +857,16 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
     const { token, user } = getAuth();
   const userRole = normalizeRole(user?.role);
-  const requiredRole = normalizeRole(to.meta?.role);
+  const requiredRoles = Array.isArray(to.meta?.role)
+    ? to.meta.role.map(normalizeRole)
+    : [normalizeRole(to.meta?.role)];
 
     if (to.meta.requiresAuth) {
 
         // ❌ No token OR no user OR no role
     if (!token || !user || !userRole) {
             return next({
-                path: "/login",
+                path: to.meta.loginPath || "/login",
           query: {
             msg: "Please login to continue",
             redirect: to.fullPath
@@ -805,9 +875,9 @@ router.beforeEach((to, from, next) => {
         }
 
         // ❌ Role mismatch
-    if (requiredRole && userRole !== requiredRole) {
+    if (requiredRoles[0] && !requiredRoles.includes(userRole)) {
             return next({
-                path: "/login",
+                path: to.meta.loginPath || "/login",
                 query: { msg: "Access denied" }
             });
         }

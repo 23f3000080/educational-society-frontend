@@ -2,9 +2,9 @@
   <!-- Desktop Navbar -->
   <nav class="bg-black dark:bg-gray-900 shadow-lg dark:shadow-gray-900/30 border-b border-yellow-300 dark:border-red-500/50 sticky top-0 z-50 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-16">
+      <div class="flex h-16 min-w-0 justify-between">
         <!-- Logo and Desktop Navigation -->
-        <div class="flex items-center">
+        <div class="flex min-w-0 items-center">
           <!-- Logo with Image -->
           <router-link to="/admin/dashboard" class="flex items-center space-x-3">
             <div class="flex justify-between h-16">
@@ -27,7 +27,7 @@
           </router-link>
 
           <!-- Desktop Navigation Links -->
-          <div class="hidden md:flex md:space-x-1 md:ml-10 lg:ml-40" data-desktop-nav>
+          <div class="hidden min-w-0 items-center xl:flex xl:ml-3 xl:space-x-0.5" data-desktop-nav>
             <component
               v-for="item in navItems"
               :key="item.name"
@@ -36,7 +36,7 @@
               type="button"
               @click="item.children ? toggleDesktopGroup(item.name) : null"
               :class="[
-                'relative px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 flex items-center space-x-2 group min-w-[90px] justify-center',
+                'relative flex min-w-0 items-center justify-center space-x-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-300 group',
                 isNavItemActive(item)
                   ? 'text-white bg-gradient-to-r from-indigo-600 via-indigo-400 to-purple-600 dark:from-indigo-500 dark:via-indigo-400 dark:to-purple-500 shadow-md'
                   : 'text-gray-400 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -120,7 +120,7 @@
         </div>
 
         <!-- Right Section: User Profile & Mobile Menu Button -->
-        <div class="flex items-center space-x-2">
+        <div class="flex shrink-0 items-center space-x-2">
           <!-- Dark Mode Toggle -->
           <button @click="toggleDarkMode"
             class="p-2 rounded-full text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
@@ -260,7 +260,7 @@
 
           <!-- Mobile menu button -->
           <button @click="toggleMobileMenu"
-            class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 focus:outline-none">
+            class="xl:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 focus:outline-none">
             <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -277,7 +277,7 @@
       leave-active-class="transition-all duration-200 ease-in" 
       enter-from-class="opacity-0 -translate-y-4"
       leave-to-class="opacity-0 -translate-y-4">
-      <div v-if="mobileMenuOpen" class="md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900">
+      <div v-if="mobileMenuOpen" class="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900">
         <div class="px-4 py-3 space-y-1">
           <!-- Mobile Navigation Links -->
           <div v-for="item in navItems" :key="item.name">
@@ -651,6 +651,7 @@ onMounted(() => {
 /* ================= NAV ================= */
 const navItems = [
   { name: "Dashboard", path: "/admin/dashboard", icon: "dashboard" },
+  { name: "HR Management", path: "/admin/hr/dashboard", icon: "users" },
   { name: "Users", path: "/admin/users", icon: "users" },
   { name: "Courses", path: "/admin/courses", icon: "courses" },
   { name: "Notifications", path: "/admin/notifications", icon: "reports" },

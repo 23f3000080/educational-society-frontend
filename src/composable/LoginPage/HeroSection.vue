@@ -320,6 +320,13 @@
                         </router-link>
                     </p>
                 </form>
+
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-1 border-t border-gray-200 pt-4 text-sm dark:border-gray-700">
+                    <span class="text-gray-600 dark:text-gray-400">Are you an employee?</span>
+                    <router-link to="/employee/login" class="font-semibold text-purple-600 transition-colors hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300">
+                        Employee Login
+                    </router-link>
+                </div>
             </div>
         </div>
     </div>
