@@ -140,7 +140,7 @@ const router = useRouter()
 const bootcamp = ref({
   title: 'Free 7 Days Coding Bootcamp',
   slug: 'free-7-days-coding-bootcamp',
-  start_date: '2026-12-19',
+  start_date: '2026-11-26',
   whatsapp_group_link: null,
   registration_open: true,
   registration_start_date: null,
