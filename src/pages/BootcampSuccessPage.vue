@@ -1,6 +1,16 @@
 <template>
   <main class="success-page">
     <div class="success-card">
+      <div class="celebration-burst" aria-hidden="true">
+        <span class="party-popper party-popper-left">🎉</span>
+        <span class="party-popper party-popper-right">🎉</span>
+        <i
+          v-for="piece in celebrationPieces"
+          :key="piece.id"
+          class="celebration-piece"
+          :style="piece.style"
+        ></i>
+      </div>
       <div class="success-icon">✓</div>
       <span>Registration confirmed</span>
       <h1>Registration Successful!</h1>
@@ -24,6 +34,23 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
+
+const celebrationColors = ['#6366f1', '#22d3ee', '#f59e0b', '#f472b6', '#34d399']
+const celebrationPieces = Array.from({ length: 24 }, (_, index) => {
+  const angle = (index / 24) * Math.PI * 2
+  const distance = 76 + (index % 4) * 24
+  return {
+    id: index,
+    style: {
+      '--x': `${Math.cos(angle) * distance}px`,
+      '--y': `${Math.sin(angle) * distance - 44}px`,
+      '--rotation': `${index * 67}deg`,
+      '--delay': `${(index % 6) * 35}ms`,
+      '--color': celebrationColors[index % celebrationColors.length],
+    },
+  }
+})
+
 const registration = ref({})
 onMounted(() => {
   const stored = sessionStorage.getItem('bootcampRegistration')
@@ -129,6 +156,57 @@ async function share() {
   z-index: 2;
   backdrop-filter: blur(10px);
   transition: var(--transition);
+}
+
+.celebration-burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.party-popper {
+  position: absolute;
+  top: 42px;
+  font-size: 30px;
+  line-height: 1;
+  animation: popper-fire 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.party-popper-left {
+  left: calc(50% - 118px);
+  transform: rotate(-24deg);
+}
+
+.party-popper-right {
+  right: calc(50% - 118px);
+  transform: rotate(24deg) scaleX(-1);
+  animation-delay: 100ms;
+}
+
+.celebration-piece {
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color);
+  opacity: 0;
+  animation: confetti-burst 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+}
+
+@keyframes popper-fire {
+  0% { opacity: 0; scale: 0.4; }
+  65% { opacity: 1; scale: 1.2; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes confetti-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--rotation)); }
 }
 
 .success-card:hover {
@@ -341,6 +419,12 @@ async function share() {
   .success-card h1 {
     font-size: 28px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .party-popper,
+  .celebration-piece { animation: none; }
+  .celebration-piece { display: none; }
 }
 
 html.dark .success-page {
