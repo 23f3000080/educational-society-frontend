@@ -46,8 +46,6 @@ import { useRoute } from 'vue-router' // If using Vue Router
 import GlobalChatbot from './components/base/GlobalChatbot.vue'
 import GlobalLoader from './components/base/GlobalLoader.vue'
 
-import { getAuth, startHeartbeat } from './utils/auth.js'
-
 const route = useRoute()
 const showChatbot = ref(true)
 const showInstallPopup = ref(false)
@@ -148,12 +146,6 @@ watch(() => route.path, () => {
 })
 
 onMounted(() => {
-  const { token } = getAuth()
-
-  if (token) {
-    startHeartbeat()
-  }
-
   // Initial check
   checkAndShowPopup()
 })

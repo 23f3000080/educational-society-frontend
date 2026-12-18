@@ -337,7 +337,6 @@ import { ref, onMounted, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { handleGoogleSignIn } from "../../utils/googleAuth.js";
 import api from "../../services/axios.js";
-import { startHeartbeat } from "../../utils/auth.js";
 
 const route = useRoute();
 const router = useRouter();
@@ -430,7 +429,6 @@ const loginUser = async () => {
             );
 
             setTimeout(() => {
-                startHeartbeat();
                 router.replace(nextRoute);
             }, 1000);
         }
@@ -453,7 +451,6 @@ const handleGoogleLogin = async (response) => {
         );
         
         setTimeout(() => {
-            startHeartbeat();
             router.replace(nextRoute);
         }, 1000);
     } catch (error) {

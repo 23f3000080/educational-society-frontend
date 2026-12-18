@@ -84,7 +84,6 @@ export async function logout() {
 
     } finally {
         // 4️⃣ Clear authentication data
-        stopHeartbeat();
         clearAuth();
 
         // 5️⃣ Restore dark mode
@@ -96,71 +95,5 @@ export async function logout() {
         // 6️⃣ Redirect to login
         window.location.replace("/login");
     }
-}
-
-let heartbeatTimer = null;
-let heartbeatRunning = false;
-
-const HEARTBEAT_INTERVAL = 10 * 60 * 1000; // 10 minutes
-
-async function sendHeartbeat() {
-    const { token } = getAuth();
-
-    // No logged-in user
-    if (!token) {
-        stopHeartbeat();
-        return;
-    }
-
-    try {
-        await api.get(
-            "/api/heartbeat",
-            {},
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    contentType: "application/json"
-                }
-            }
-        );
-
-        console.log("💓 Heartbeat sent");
-    } catch (error) {
-        console.error(
-            "Heartbeat failed:",
-            error.response?.data || error.message
-        );
-    }
-}
-
-export function startHeartbeat() {
-    // Prevent multiple heartbeat timers
-    if (heartbeatRunning) {
-        console.log("Heartbeat already running");
-        return;
-    }
-
-    heartbeatRunning = true;
-
-    console.log("💓 Heartbeat started");
-
-    // Send immediately
-    sendHeartbeat();
-
-    // Then every 2 minutes
-    heartbeatTimer = setInterval(() => {
-        sendHeartbeat();
-    }, HEARTBEAT_INTERVAL);
-}
-
-export function stopHeartbeat() {
-    if (heartbeatTimer) {
-        clearInterval(heartbeatTimer);
-        heartbeatTimer = null;
-    }
-
-    heartbeatRunning = false;
-
-    console.log("💔 Heartbeat stopped");
 }
 
