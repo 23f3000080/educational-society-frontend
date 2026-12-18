@@ -2,5 +2,15 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /student/
+Disallow: /employee/
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot/
 
-Sitemap: https://educationalsociety.in/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://www.educationalsociety.in/sitemap.xml

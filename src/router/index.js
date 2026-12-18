@@ -101,11 +101,13 @@ const routes = [
 
       {
         path: '/about',
+        alias: '/about-educational-society',
         name: 'About',
         component: About,
         meta: {
-          title: 'About Us',
-          description: 'About Educational Society — mission, team and values.'
+          title: 'About Educational Society',
+          description: 'Learn about Educational Society, an online EdTech platform providing practical programming and computer skills education for students in India.',
+          canonical: 'https://www.educationalsociety.in/about-educational-society'
         }
       },
 
@@ -146,7 +148,13 @@ const routes = [
         meta: {
           title: 'Free 7 Days Coding Bootcamp | Learn Python & Web Development',
           description: 'Join Educational Society\'s free 7-day online coding bootcamp. Learn Python, HTML, CSS, JavaScript, and coding fundamentals through practical learning.',
-          canonical: 'https://educationalsociety.in/bootcamp'
+          canonical: 'https://www.educationalsociety.in/bootcamp',
+          faq: [
+            { question: 'Is the bootcamp really free?', answer: 'Educational Society describes the bootcamp as free to join, with no registration fee listed.' },
+            { question: 'Do I need coding experience?', answer: 'No previous coding experience is required for the beginner bootcamp.' },
+            { question: 'Is the bootcamp online or offline?', answer: 'The bootcamp is conducted online.' },
+            { question: 'Will I receive a certificate?', answer: 'The website indicates that a completion certificate is available according to bootcamp program rules.' },
+          ],
         }
       },
 
@@ -896,11 +904,12 @@ router.afterEach((to) => {
   const course = to.path.startsWith('/courses/') ? getCourseBySlug(slug) : null
   const title = course?.title || to.meta?.title
   const description = course?.description || to.meta?.description
+  const isUtilityPage = ['NotFound', 'ErrorPage'].includes(to.name)
   const breadcrumbs = to.path === '/' ? [] : [{ name: 'Courses', path: '/courses' }]
   if (course) breadcrumbs.push({ name: course.title, path: to.path })
   updateMeta({
     ...to.meta,
-    robots: to.meta?.requiresAuth || ['/login', '/signup', '/forgot/password'].includes(to.path)
+    robots: isUtilityPage || to.meta?.requiresAuth || ['/login', '/signup', '/forgot/password'].includes(to.path)
       ? 'noindex,nofollow'
       : to.meta?.robots,
     title,

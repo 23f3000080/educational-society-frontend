@@ -75,7 +75,7 @@
             </div>
             <div class="proof-text">
               <div class="proof-stars">★★★★★</div>
-              <p>Loved by <strong>2,000+ learners</strong></p>
+              <p>Free learning <strong>for beginners</strong></p>
             </div>
           </div>
         </div>
@@ -121,7 +121,7 @@
           <div class="stat-item"><div class="stat-value">{{ curriculum.length }}</div><div class="stat-label">Sessions</div></div>
           <div class="stat-item"><div class="stat-value">₹0</div><div class="stat-label">Cost</div></div>
           <div class="stat-item"><div class="stat-value">100%</div><div class="stat-label">Online</div></div>
-          <div class="stat-item"><div class="stat-value">2k+</div><div class="stat-label">Learners</div></div>
+          <div class="stat-item"><div class="stat-value">Free</div><div class="stat-label">Registration</div></div>
         </div>
       </div>
     </section>
@@ -436,7 +436,7 @@
       <div class="cta-bg-orb"></div>
       <div class="container cta-inner">
         <h2>{{ registrationOpen ? 'Your coding journey starts today.' : 'Registrations are currently closed.' }}</h2>
-        <p>{{ registrationOpen ? 'Join 2,000+ learners building real skills. Free forever.' : 'Check back soon — we open new batches regularly.' }}</p>
+        <p>{{ registrationOpen ? 'Build practical coding skills through a free beginner-friendly bootcamp.' : 'Check back soon — we open new batches regularly.' }}</p>
         <a :href="registrationOpen ? '#register' : undefined" class="btn-cta" :class="{ disabled: !registrationOpen }" :aria-disabled="!registrationOpen">
           {{ registrationOpen ? 'Claim My Free Spot' : 'Registration Closed' }}
           <svg v-if="registrationOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

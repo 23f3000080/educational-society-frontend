@@ -490,7 +490,7 @@ onMounted(() => {
   updateMeta({
     title: course.value.title,
     description: course.value.description,
-    canonical: `${window.location.origin}/courses/web-development-bootcamp`,
+    canonical: 'https://www.educationalsociety.in/courses/numpy-course',
     image: course.value.image
   })
 })

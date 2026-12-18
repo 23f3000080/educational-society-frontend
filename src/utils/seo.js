@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Educational Society'
-export const SITE_URL = 'https://educationalsociety.in'
+export const SITE_URL = 'https://www.educationalsociety.in'
 export const DEFAULT_DESCRIPTION =
   'Learn programming, computer skills and practical technology through Educational Society courses for students, beginners and job seekers.'
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
@@ -118,6 +118,13 @@ export function updateMeta(meta = {}) {
       logo: canonicalUrl('/ES_New_logo_notext.jpeg'),
       telephone: '+91 9142125921',
       email: 'support.educationalsociety@gmail.com',
+      description: 'Educational Society is an online EdTech platform offering practical courses and learning resources for students, beginners and aspiring developers in India.',
+      sameAs: [
+        'https://www.facebook.com/share/1FzMrozcbm/',
+        'https://www.instagram.com/growwith_educational_society',
+        'https://www.youtube.com/@educational_society_class',
+        'https://x.com/Educationacr79',
+      ],
     },
     {
       '@type': 'WebSite',
@@ -138,6 +145,20 @@ export function updateMeta(meta = {}) {
     { ...buildBreadcrumbSchema(breadcrumbItems), '@id': `${url}#breadcrumb` },
   ]
   if (meta.course) graph.push(buildCourseSchema(meta.course, meta.path || window.location.pathname))
+  if (meta.faq?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: meta.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    })
+  }
   upsertJsonLd({ '@context': 'https://schema.org', '@graph': graph.filter(Boolean) })
 }
 

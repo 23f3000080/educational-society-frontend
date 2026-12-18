@@ -1,6 +1,6 @@
 # SEO implementation
 
-The public site uses `https://educationalsociety.in` as its canonical origin. Route metadata is managed centrally in `src/utils/seo.js` and applied by the Vue Router navigation hook.
+The public site uses `https://www.educationalsociety.in` as its canonical origin. Route metadata is managed centrally in `src/utils/seo.js` and applied by the Vue Router navigation hook.
 
 ## Included
 
@@ -15,7 +15,7 @@ The public site uses `https://educationalsociety.in` as its canonical origin. Ro
 
 ## Google Search Console
 
-1. Add `https://educationalsociety.in` as a Domain or URL-prefix property.
+1. Add `https://www.educationalsociety.in` as a Domain or URL-prefix property.
 2. Verify ownership using one of Google's offered verification methods.
 3. Open **Sitemaps**, submit `sitemap.xml`, and confirm it is processed successfully.
 4. Use **URL Inspection** for the homepage, courses index and each course URL. Request indexing after the production deployment.

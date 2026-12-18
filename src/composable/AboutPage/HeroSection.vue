@@ -49,14 +49,14 @@
                     <div class="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold text-white">P</div>
                     <div class="h-8 w-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold text-white">R</div>
                   </div>
-                  <span class="text-slate-600 dark:text-slate-400 font-semibold">Trusted by 1000+ students</span>
+                  <span class="text-slate-600 dark:text-slate-400 font-semibold">Online learning for students</span>
                 </div>
                 <div class="h-4 w-px bg-slate-300 dark:bg-slate-700"></div>
                 <div class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold">
                   <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.975a1 1 0 00.95.69h4.184c.969 0 1.371 1.24.588 1.81l-3.39 2.463a1 1 0 00-.364 1.118l1.287 3.974c.3.921-.755 1.688-1.54 1.118l-3.39-2.463a1 1 0 00-1.176 0l-3.39 2.463c-.784.57-1.838-.197-1.539-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.04 9.402c-.783-.57-.38-1.81.588-1.81h4.184a1 1 0 00.95-.69l1.287-3.975z"/>
                   </svg>
-                  4.9 avg rating
+                  Practical learning
                 </div>
               </div>
 
@@ -78,12 +78,12 @@
               <!-- Stats grid -->
               <div class="mt-8 grid gap-3 sm:grid-cols-3 animate-[fade-up_0.8s_ease-out_0.65s] opacity-0 [animation-fill-mode:forwards]">
                 <div class="group rounded-2xl border border-slate-300 bg-slate-50 p-4 transition-all duration-500 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-amber-500/50">
-                  <p class="text-3xl font-black text-slate-900 dark:text-slate-100">2019</p>
-                  <p class="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Founded</p>
+                  <p class="text-3xl font-black text-slate-900 dark:text-slate-100">Online</p>
+                  <p class="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Learning model</p>
                 </div>
                 <div class="group rounded-2xl border border-slate-300 bg-slate-50 p-4 transition-all duration-500 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-amber-500/50">
-                  <p class="text-3xl font-black text-slate-900 dark:text-slate-100">5+</p>
-                  <p class="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Years of Experience</p>
+                  <p class="text-3xl font-black text-slate-900 dark:text-slate-100">India</p>
+                  <p class="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300 mt-1">Primary audience</p>
                 </div>
                 <div class="group rounded-2xl border border-slate-300 bg-slate-50 p-4 transition-all duration-500 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-amber-500/50">
                   <p class="text-3xl font-black text-slate-900 dark:text-slate-100">3 Pillars</p>
@@ -126,7 +126,7 @@
                   <svg class="w-3.5 h-3.5 fill-current text-yellow-300" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.975a1 1 0 00.95.69h4.184c.969 0 1.371 1.24.588 1.81l-3.39 2.463a1 1 0 00-.364 1.118l1.287 3.974c.3.921-.755 1.688-1.54 1.118l-3.39-2.463a1 1 0 00-1.176 0l-3.39 2.463c-.784.57-1.838-.197-1.539-1.118l1.287-3.974a1 1 0 00-.364-1.118L2.04 9.402c-.783-.57-.38-1.81.588-1.81h4.184a1 1 0 00.95-.69l1.287-3.975z"/>
                   </svg>
-                  <span class="text-xs font-black text-white">4.9</span>
+                  <span class="text-xs font-black text-white">Practical</span>
                 </div>
               </div>
 
@@ -168,8 +168,6 @@
             <!-- Story stats -->
             <!-- <div class="mt-6 grid grid-cols-3 gap-3">
               <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center dark:border-slate-700 dark:bg-slate-800/60">
-                <p class="text-2xl font-black text-cyan-700 dark:text-cyan-400">1000+</p>
-                <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Students</p>
               </div>
               <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center dark:border-slate-700 dark:bg-slate-800/60">
                 <p class="text-2xl font-black text-cyan-700 dark:text-cyan-400">50+</p>

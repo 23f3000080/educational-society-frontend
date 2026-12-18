@@ -80,7 +80,7 @@ function addToGoogleCalendar() {
     action: 'TEMPLATE',
     text: registration.value.bootcamp_name || 'Free 7 Days Coding Bootcamp',
     dates: getEventDates(),
-    details: 'Join Educational Society for a free, beginner-friendly online coding bootcamp. Visit https://educationalsociety.in/bootcamp for details.',
+    details: 'Join Educational Society for a free, beginner-friendly online coding bootcamp. Visit https://www.educationalsociety.in/bootcamp for details.',
     location: 'Online',
   })
   window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank', 'noopener,noreferrer')

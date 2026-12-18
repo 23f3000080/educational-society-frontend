@@ -614,7 +614,7 @@ onMounted(() => {
   updateMeta({
     title: course.value.title,
     description: course.value.description,
-    canonical: `${window.location.origin}/courses/python-course`,
+    canonical: 'https://www.educationalsociety.in/courses/python-course',
     image: course.value.image,
   })
 })
