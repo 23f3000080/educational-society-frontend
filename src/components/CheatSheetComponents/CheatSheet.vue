@@ -82,6 +82,10 @@
 import { ref, onMounted, watch } from 'vue';
 import courseData from './courses.js';
 import api from '../../services/axios.js';
+import {
+  getDarkModePreference,
+  setDarkModePreference
+} from '../../utils/theme.js';
 
 import Navbar from './Navbar.vue';
 import Sidebar from './Sidebar.vue';
@@ -225,17 +229,12 @@ const scrollToTopic = (topicId) => {
 // Toggle dark mode
 const toggleDarkMode = (darkMode) => {
   isDarkMode.value = darkMode;
-  localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  setDarkModePreference(darkMode);
 };
 
 // Load theme
 const loadTheme = () => {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    isDarkMode.value = savedTheme === 'dark';
-  } else {
-    isDarkMode.value = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
+  isDarkMode.value = getDarkModePreference();
 };
 
 // Watch dark mode changes

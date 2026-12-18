@@ -7,8 +7,10 @@ import './tailwind.css'
 import '@fortawesome/fontawesome-free/css/all.css'
 import './style.css'
 import { inject } from '@vercel/analytics'
+import { initializeDarkMode } from './utils/theme.js'
 
 inject()
+initializeDarkMode()
 
 const app = createApp(App)
 app.use(router)

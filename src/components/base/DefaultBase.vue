@@ -1,8 +1,7 @@
 <template>
   <div class="min-h-screen bg-white text-black dark:bg-gray-900 dark:text-white">
     <Nav />
-    <div class="pt-20">
-      <Breadcrumbs v-if="$route.path !== '/'" />
+    <div class="pt-16">
       <router-view />
     </div>
     <GoogleLoginDialog />
@@ -12,5 +11,4 @@
 <script setup>
 import Nav from "../base/Nav.vue"
 import GoogleLoginDialog from "../base/GoogleLoginDialog.vue"
-import Breadcrumbs from "../base/Breadcrumbs.vue"
 </script>

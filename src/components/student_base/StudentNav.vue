@@ -469,6 +469,10 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import api from "../../services/axios.js";
 import { logout as logoutUser } from "../../utils/auth.js";
+import {
+  getDarkModePreference,
+  setDarkModePreference
+} from "../../utils/theme.js";
 
 /* ================= ROUTER ================= */
 const route = useRoute();
@@ -476,30 +480,12 @@ const router = useRouter();
 const darkMode = ref(false)
 
 const toggleDarkMode = () => {
-  darkMode.value = !darkMode.value
-  if (darkMode.value) {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }
-  localStorage.setItem('darkMode', darkMode.value)
+  darkMode.value = setDarkModePreference(!darkMode.value)
 }
 
 onMounted(() => {
-  // Check for saved dark mode preference
-  const savedDarkMode = localStorage.getItem('darkMode')
-  if (savedDarkMode === 'true') {
-    darkMode.value = true
-    document.documentElement.classList.add('dark')
-  } else if (savedDarkMode === null) {
-    // Check system preference if no saved preference
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    if (prefersDark) {
-      darkMode.value = true
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('darkMode', true)
-    }
-  }
+  darkMode.value = getDarkModePreference()
+  document.documentElement.classList.toggle('dark', darkMode.value)
 })
 
 /* ================= USER ================= */

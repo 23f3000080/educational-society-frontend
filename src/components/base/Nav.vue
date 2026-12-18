@@ -296,6 +296,10 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getAuth, logout } from '../../utils/auth.js'
+import {
+  getDarkModePreference,
+  setDarkModePreference
+} from '../../utils/theme.js'
 
 const darkMode = ref(false)
 const authDropdownOpen = ref(false)
@@ -333,9 +337,7 @@ const dashboardPath = computed(() => {
 })
 
 const toggleDarkMode = () => {
-  darkMode.value = !darkMode.value
-  document.documentElement.classList.toggle('dark', darkMode.value)
-  localStorage.setItem('darkMode', darkMode.value)
+  darkMode.value = setDarkModePreference(!darkMode.value)
 }
 
 const toggleAuthDropdown = () => {
@@ -373,23 +375,8 @@ const checkAuthStatus = () => {
 }
 
 onMounted(() => {
-  // Check localStorage for saved preference
-  const savedDarkMode = localStorage.getItem('darkMode')
-  
-  if (savedDarkMode === 'true') {
-    darkMode.value = true
-    document.documentElement.classList.add('dark')
-  } else if (savedDarkMode === 'false') {
-    darkMode.value = false
-    document.documentElement.classList.remove('dark')
-  } else {
-    // Optional: Check system preference
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    darkMode.value = prefersDark
-    if (prefersDark) {
-      document.documentElement.classList.add('dark')
-    }
-  }
+  darkMode.value = getDarkModePreference()
+  document.documentElement.classList.toggle('dark', darkMode.value)
 
   document.addEventListener('click', handleClickOutside)
   

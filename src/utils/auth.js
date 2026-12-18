@@ -1,4 +1,8 @@
 import api from "../services/axios.js";
+import {
+    getStoredDarkModePreference,
+    setDarkModePreference
+} from "./theme.js";
 const INVALID_TOKEN_VALUES = new Set(["", "null", "undefined"]);
 
 const normalizeToken = (token) => {
@@ -56,10 +60,7 @@ export function clearAuth() {
 }
 
 export async function logout() {
-    // 1️⃣ Save dark mode before clearing storage
-    const darkMode =
-        localStorage.getItem("darkMode") ||
-        sessionStorage.getItem("darkMode");
+    const darkMode = getStoredDarkModePreference();
 
     try {
         // 2️⃣ Get JWT token
@@ -83,16 +84,13 @@ export async function logout() {
         console.error("Logout API failed:", error);
 
     } finally {
-        // 4️⃣ Clear authentication data
+        // Clear authentication data
         clearAuth();
 
-        // 5️⃣ Restore dark mode
         if (darkMode !== null) {
-            localStorage.setItem("darkMode", darkMode);
-            sessionStorage.setItem("darkMode", darkMode);
+            setDarkModePreference(darkMode);
         }
 
-        // 6️⃣ Redirect to login
         window.location.replace("/login");
     }
 }
