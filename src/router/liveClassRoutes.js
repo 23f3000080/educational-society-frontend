@@ -1,4 +1,4 @@
-import LiveClassRoom from '../composable/live-class/LiveClassRoom.vue'
+const LiveClassRoom = () => import('../composable/live-class/LiveClassRoom.vue')
 
 export const liveClassRoutes = [
   {

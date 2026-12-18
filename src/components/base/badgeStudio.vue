@@ -242,7 +242,7 @@
             <div v-if="badge.showBrand" class="badge-brand">
               <div class="brand-logo">
                 <!-- image -->
-                <img src="/ES_New_logo_notext.jpeg" alt="Educational Society Logo" width="20px" height="20px" class="rounded-full"/>
+                <img src="/ES_New_logo_notext.jpeg" srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w" sizes="20px" alt="Educational Society Logo" width="20" height="20" class="rounded-full"/>
               </div>
               <div class="brand-text">
                 <span class="brand-edu">Educational</span>

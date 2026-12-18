@@ -5,7 +5,7 @@
         <div class="overflow-hidden rounded-4xl border border-white/70 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-900">
           <div class="grid lg:grid-cols-2">
             <div class="relative min-h-80 overflow-hidden">
-              <img :src="course.image" :alt="course.title" class="h-full w-full object-cover" />
+              <img :src="course.image" :srcset="course.imageSrcset" sizes="(min-width: 1024px) 50vw, 100vw" :alt="course.title" width="800" height="450" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent"></div>
 
               <div class="absolute left-5 top-5 flex flex-wrap gap-2">

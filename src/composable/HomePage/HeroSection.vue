@@ -93,7 +93,7 @@
               <transition name="fade-slide-delayed" appear>
                 <router-link
                   to="/courses"
-                  class="group relative inline-flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-purple-500 to-pink-500 px-8 py-4 font-semibold text-white transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/25 hover:-translate-y-0.5 overflow-hidden"
+                  class="group relative inline-flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-purple-500 to-pink-500 px-8 py-4 font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"
                 >
                   <span class="absolute inset-0 bg-linear-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   <span class="relative z-10 flex items-center gap-2">
@@ -502,7 +502,7 @@
             class="group overflow-hidden rounded-3xl border border-gray-200/80 bg-linear-to-br from-gray-50 to-white shadow-lg transition-all duration-700 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-950 dark:border-gray-700 dark:from-gray-800 dark:to-gray-800"
           >
             <div class="relative h-56 overflow-hidden">
-              <img :src="course.image" :alt="course.title" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <img :src="course.image" :srcset="course.imageSrcset" sizes="(min-width: 1024px) 33vw, 100vw" :alt="course.title" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
               <div class="absolute left-4 top-4 flex flex-wrap gap-2">
                 <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-gray-800 backdrop-blur-sm">
@@ -585,7 +585,7 @@
             <SwiperSlide v-for="course in featuredCourses" :key="course.slug">
               <article class="group h-full overflow-hidden rounded-3xl border border-gray-200 bg-linear-to-br from-gray-50 to-white shadow-lg transition-all duration-500 dark:border-gray-700 dark:from-gray-800 dark:to-gray-800">
                 <div class="relative h-56 overflow-hidden">
-                  <img :src="course.image" :alt="course.title" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img :src="course.image" :srcset="course.imageSrcset" sizes="(min-width: 1024px) 33vw, 100vw" :alt="course.title" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div class="absolute left-4 top-4 flex flex-wrap gap-2">
                     <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-gray-800 backdrop-blur-sm">
@@ -742,15 +742,15 @@
                     <!-- <a href="#" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
                       <i class="fa-brands fa-twitter text-white text-sm"></i>
                     </a> -->
-                    <a href="https://www.instagram.com/growwith_educational_society" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
+                    <a href="https://www.instagram.com/growwith_educational_society" aria-label="Educational Society on Instagram" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
                       <i class="fa-brands fa-instagram text-white text-sm"></i>
                     </a>
                     <!-- facebook -->
-                    <a href="https://www.facebook.com/share/1FzMrozcbm" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
+                    <a href="https://www.facebook.com/share/1FzMrozcbm" aria-label="Educational Society on Facebook" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
                       <i class="fa-brands fa-facebook-f text-white text-sm"></i>
                     </a>
                     <!-- youtube -->
-                    <a href="https://www.youtube.com/@growwith_educational_society" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
+                    <a href="https://www.youtube.com/@growwith_educational_society" aria-label="Educational Society on YouTube" class="w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all hover:scale-110">
                       <i class="fa-brands fa-youtube text-white text-sm"></i>
                     </a>
                   </div>
@@ -1127,7 +1127,7 @@ const notices = ref([
     description: "Enroll in our new Full Stack Web Development course. Learn HTML, CSS, JavaScript, Flask, and database design.",
     date: "4 July 2026",
     cta: "Enroll Now",
-    link: "/Signup"
+    link: "/signup"
   },
   {
     type: "Course",
@@ -1412,7 +1412,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.bootcamp-promo{position:relative;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px;min-height:52px;padding:10px 20px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#0891b2);background-size:200% 100%;color:white;text-decoration:none;text-align:center;font-size:14px;animation:bootcamp-promo-gradient 5s ease infinite;transition:filter .25s ease}.bootcamp-promo:hover{filter:brightness(1.12)}.bootcamp-register-button{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(255,255,255,.1);box-shadow:0 0 0 0 rgba(255,255,255,.35);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}.bootcamp-register-button::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-180%) skewX(-18deg);animation:bootcamp-button-shine 2.8s ease-in-out infinite}.bootcamp-promo:hover .bootcamp-register-button{transform:translateY(-2px) scale(1.03);background:rgba(255,255,255,.2);box-shadow:0 0 18px rgba(255,255,255,.4)}.bootcamp-promo:active .bootcamp-register-button{transform:translateY(0) scale(.98)}.bootcamp-promo:focus-visible{outline:3px solid #fef08a;outline-offset:3px}@keyframes bootcamp-promo-gradient{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes bootcamp-button-shine{0%,45%{transform:translateX(-180%) skewX(-18deg)}70%,100%{transform:translateX(420%) skewX(-18deg)}}@media(max-width:640px){.bootcamp-promo{flex-direction:column;gap:6px}}@media(prefers-reduced-motion:reduce){.bootcamp-promo{animation:none}.bootcamp-register-button::after{animation:none}}
+.bootcamp-promo{position:relative;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px;min-height:52px;padding:10px 20px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#0891b2);color:white;text-decoration:none;text-align:center;font-size:14px;transition:opacity .25s ease}.bootcamp-promo:hover{opacity:.92}.bootcamp-register-button{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(255,255,255,.1);transition:transform .2s ease}.bootcamp-register-button::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-180%) skewX(-18deg);animation:bootcamp-button-shine 2.8s ease-in-out infinite}.bootcamp-promo:hover .bootcamp-register-button{transform:translateY(-2px) scale(1.03)}.bootcamp-promo:active .bootcamp-register-button{transform:translateY(0) scale(.98)}.bootcamp-promo:focus-visible{outline:3px solid #fef08a;outline-offset:3px}@keyframes bootcamp-button-shine{0%,45%{transform:translateX(-180%) skewX(-18deg)}70%,100%{transform:translateX(420%) skewX(-18deg)}}@media(max-width:640px){.bootcamp-promo{flex-direction:column;gap:6px}}@media(prefers-reduced-motion:reduce){.bootcamp-register-button::after{animation:none}}
 .hero-3d-bg {
   background: radial-gradient(circle at 15% 20%, #fff4d6 0%, #ffe4cf 28%, #caefe8 62%, #9fe0df 100%);
 }
@@ -1944,30 +1944,12 @@ html {
 /* ====== GRADIENT ANIMATION ====== */
 .animate-gradient {
   background-size: 300% 300%;
-  animation: gradientShift 6s ease-in-out infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  animation: none;
 }
 
 /* ====== PREMIUM BADGE ====== */
 .premium-badge {
-  animation: badgeGlow 2s ease-in-out infinite;
-}
-
-@keyframes badgeGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(120, 80, 255, 0);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(120, 80, 255, 0.1);
-  }
+  box-shadow: 0 0 24px rgba(120, 80, 255, 0.06);
 }
 
 /* ====== TRANSITIONS ====== */

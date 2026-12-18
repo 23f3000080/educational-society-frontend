@@ -764,29 +764,19 @@ async function submit() {
 .title-line-1 {
   display: block;
   background: linear-gradient(110deg, #f8fafc 10%, #c4b5fd 38%, #67e8f9 58%, #f8fafc 90%);
-  background-size: 240% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
-  animation: title-color-flow 8s ease-in-out infinite;
 }
 .title-line-2 {
   display: block;
   background: linear-gradient(110deg, #a5b4fc 8%, #818cf8 36%, #67e8f9 62%, #a5b4fc 92%);
-  background-size: 240% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
-  animation: title-color-flow 7s ease-in-out infinite;
 }
 .title-line-2 em {
   font-style: italic; color: transparent;
   background: linear-gradient(110deg, #fbbf24 8%, #fb7185 46%, #f97316 66%, #fbbf24 92%);
-  background-size: 240% 100%;
   -webkit-background-clip: text; background-clip: text;
-  animation: title-color-flow 5.5s ease-in-out infinite reverse;
-}
-@keyframes title-color-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 .hero-subtitle {

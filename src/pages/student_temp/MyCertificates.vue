@@ -142,8 +142,12 @@
                       <!-- Logo container -->
                       <div class="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-white dark:bg-gray-800 shadow-xl border-2 border-blue-100 dark:border-blue-800 flex items-center justify-center overflow-hidden">
                         <img 
-                          src="/ES_New_logo_notext.jpeg" 
+                          src="/ES_New_logo_notext.jpeg"
+                          srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w"
+                          sizes="(min-width: 640px) 64px, 48px"
                           alt="Educational Society Logo" 
+                          width="64"
+                          height="64"
                           class="h-12 w-12 rounded-full sm:h-16 sm:w-16 object-contain"
                         />
                       </div>

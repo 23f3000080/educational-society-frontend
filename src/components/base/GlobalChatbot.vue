@@ -480,7 +480,7 @@ async function toggleWidget() {
 <style scoped>
 .chat-fade-enter-active,
 .chat-fade-leave-active {
-  transition: all 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .chat-fade-enter-from,
@@ -490,18 +490,7 @@ async function toggleWidget() {
 }
 
 .chat-launcher {
-  animation: chatbot-glow 2.2s ease-in-out infinite;
-}
-
-@keyframes chatbot-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.25), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  }
-
-  50% {
-    box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 0 26px 8px rgba(34, 211, 238, 0.55);
-  }
+  transition: transform 180ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

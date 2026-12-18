@@ -566,7 +566,14 @@ const printCertificate = () => {
           <div class="header">
             <div class="icon-container">
             <!-- logo image -->
-              <img src="https://educational-society.vercel.app/ES_New_logo_notext.jpeg" alt="Educational Society Logo" style="width: 40px; height: 40px;" />
+              <img
+                src="${window.location.origin}/ES_New_logo_notext-44.webp"
+                srcset="${window.location.origin}/ES_New_logo_notext-44.webp 44w, ${window.location.origin}/ES_New_logo_notext-88.webp 88w"
+                sizes="40px"
+                alt="Educational Society Logo"
+                width="40"
+                height="40"
+              />
             </div>
             <h1 class="title">Certificate Verification</h1>
             <p class="subtitle">Verified Certificate Details</p>

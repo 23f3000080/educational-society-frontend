@@ -21,11 +21,19 @@
         <div class="flex items-center gap-4">
           <div class="relative flex-shrink-0">
             <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 blur-md opacity-40"></div>
-            <img
-              src="/ES_ICON.png"
-              alt="Educational Society Logo"
-              class="relative w-16 h-16 rounded-2xl ring-1 ring-white/10 shadow-lg"
-            />
+            <picture class="relative">
+              <source srcset="/ES_ICON-256.avif" type="image/avif" />
+              <source srcset="/ES_ICON-256.webp" type="image/webp" />
+              <img
+                src="/ES_ICON.png"
+                alt="Educational Society Logo"
+                width="64"
+                height="64"
+                loading="lazy"
+                decoding="async"
+                class="relative w-16 h-16 rounded-2xl ring-1 ring-white/10 shadow-lg"
+              />
+            </picture>
           </div>
           <div>
             <h2 class="text-2xl font-black tracking-tight text-white">

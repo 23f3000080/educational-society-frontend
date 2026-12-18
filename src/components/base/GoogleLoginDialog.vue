@@ -3,7 +3,7 @@
     <transition name="login-dialog">
       <div
         v-if="isVisible"
-        class="fixed inset-0 z-100 flex items-end justify-center bg-slate-950/40 px-0 backdrop-blur-md sm:items-center sm:px-4"
+        class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 px-0 backdrop-blur-md sm:items-center sm:px-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="google-login-title"
@@ -28,7 +28,7 @@
           <button
             ref="closeButton"
             type="button"
-            class="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm ring-1 ring-slate-200/50 transition hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:bg-slate-900/90 dark:text-slate-300 dark:ring-slate-700/50 dark:hover:bg-slate-800 dark:hover:text-white sm:right-4 sm:top-4 sm:h-10 sm:w-10"
+            class="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm ring-1 ring-slate-200/50 transition-transform hover:scale-105 active:scale-95 hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:bg-slate-900/90 dark:text-slate-300 dark:ring-slate-700/50 dark:hover:bg-slate-800 dark:hover:text-white sm:right-4 sm:top-4 sm:h-10 sm:w-10"
             aria-label="Close login dialog"
             @click="dismissDialog"
           >
@@ -45,7 +45,7 @@
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 shadow-inner dark:bg-slate-900 sm:h-14 sm:w-14">
                 <!-- <span class="google-mark text-xl sm:text-[1.75rem]" aria-hidden="true">ES</span> -->
                  <!-- logo -->
-                 <img class="h-11 w-11 rounded-full" src="/ES_New_logo_notext.jpeg" alt="Educational Society" />
+                 <img class="h-11 w-11 rounded-full" src="/ES_New_logo_notext.jpeg" srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w" sizes="44px" alt="Educational Society" width="44" height="44" />
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-300 sm:text-xs">
@@ -109,7 +109,7 @@
               <!-- Divider -->
               <div class="my-3 flex items-center gap-3 sm:my-5">
                 <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
-                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:text-xs">or</span>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:text-xs">or</span>
                 <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
               </div>
 
@@ -205,8 +205,6 @@ const dismissDialog = () => {
   dismissed.value = true;
   sessionStorage.setItem(DISMISSED_KEY, "true");
   document.body.style.overflow = previousBodyOverflow;
-  document.body.style.position = "";
-  document.body.style.width = "";
 };
 
 const loadGoogleScript = () => {
@@ -392,7 +390,6 @@ const handleResize = () => {
 onMounted(() => {
   window.addEventListener("keydown", handleKeydown);
   window.addEventListener("resize", handleResize);
-  loadGoogleScript();
 
   // Setup resize observer for container changes
   if (window.ResizeObserver) {
@@ -407,13 +404,6 @@ onMounted(() => {
     }
   }
 
-  // Preload for better mobile performance
-  if ('prefetch' in document.createElement('link')) {
-    const link = document.createElement('link');
-    link.rel = 'preconnect';
-    link.href = 'https://accounts.google.com';
-    document.head.appendChild(link);
-  }
 });
 
 onBeforeUnmount(() => {
@@ -425,8 +415,6 @@ onBeforeUnmount(() => {
   }
   
   document.body.style.overflow = previousBodyOverflow;
-  document.body.style.position = "";
-  document.body.style.width = "";
 });
 
 // Watchers
@@ -434,10 +422,9 @@ watch([isVisible, scriptLoaded], renderGoogleButton, { immediate: true });
 
 watch(isVisible, async (visible) => {
   if (visible) {
+    loadGoogleScript();
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
     
     await nextTick();
     closeButton.value?.focus();
@@ -448,8 +435,6 @@ watch(isVisible, async (visible) => {
   }
 
   document.body.style.overflow = previousBodyOverflow;
-  document.body.style.position = "";
-  document.body.style.width = "";
   errorMessage.value = "";
 }, { immediate: true });
 </script>

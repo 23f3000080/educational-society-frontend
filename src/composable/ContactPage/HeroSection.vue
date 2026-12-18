@@ -40,6 +40,7 @@
         
         <!-- Facebook -->
         <a href="https://www.facebook.com/share/1FzMrozcbm/" 
+           aria-label="Educational Society on Facebook"
            target="_blank"
            rel="noopener noreferrer"
            class="group relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-linear-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl shadow-blue-500/25">
@@ -51,6 +52,7 @@
         
         <!-- Instagram -->
         <a href="https://www.instagram.com/growwith_educational_society" 
+           aria-label="Educational Society on Instagram"
            target="_blank"
            rel="noopener noreferrer"
            class="group relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-linear-to-br from-pink-500 via-red-500 to-yellow-500 hover:from-pink-600 hover:via-red-600 hover:to-yellow-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl shadow-pink-500/25">
@@ -62,6 +64,7 @@
         
         <!-- YouTube -->
         <a href="https://www.youtube.com/@educational_society_class" 
+           aria-label="Educational Society on YouTube"
            target="_blank"
            rel="noopener noreferrer"
            class="group relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-linear-to-br from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl shadow-red-500/25">

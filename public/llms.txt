@@ -1,0 +1,17 @@
+# Educational Society
+
+Educational Society is an online EdTech platform offering programming courses, coding resources and learning opportunities for students, beginners and aspiring developers.
+
+## Public pages
+- [Home](https://www.educationalsociety.in/)
+- [About Educational Society](https://www.educationalsociety.in/about-educational-society)
+- [Courses](https://www.educationalsociety.in/courses)
+- [Free coding bootcamp](https://www.educationalsociety.in/bootcamp)
+- [Python course](https://www.educationalsociety.in/courses/python-course)
+- [Web development bootcamp](https://www.educationalsociety.in/courses/web-development-bootcamp)
+- [SQL course](https://www.educationalsociety.in/courses/sql-course)
+- [NumPy course](https://www.educationalsociety.in/courses/numpy-course)
+- [Contact](https://www.educationalsociety.in/contact)
+- [Sitemap](https://www.educationalsociety.in/sitemap.xml)
+
+Course availability, schedules and fees may change. Refer to each course page for current details.

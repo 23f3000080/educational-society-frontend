@@ -5,7 +5,7 @@
         <!-- Logo -->
         <div class="flex items-center">
           <router-link to="/" class="shrink-0 flex items-center">
-            <img class="h-10 w-10 rounded-full" src="/ES_New_logo_notext.jpeg" alt="Educational Society" />
+            <img class="h-10 w-10 rounded-full" src="/ES_New_logo_notext.jpeg" srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w" sizes="40px" alt="Educational Society" width="40" height="40" />
             <div class="hidden md:block">
               <span class="ml-2 text-amber-600 dark:text-amber-400 font-semibold text-lg">Educational</span>
               <span class="ml-1 text-emerald-600 dark:text-emerald-400 font-semibold text-lg">Society</span>
@@ -152,7 +152,11 @@
 
         <!-- Mobile menu button -->
         <div class="lg:hidden flex items-center">
-          <button @click="toggleMobileMenu"
+          <button
+            type="button"
+            :aria-label="mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+            :aria-expanded="mobileMenuOpen"
+            @click="toggleMobileMenu"
             class="p-2 rounded-md text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white focus:outline-none">
             <svg v-if="!mobileMenuOpen" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />

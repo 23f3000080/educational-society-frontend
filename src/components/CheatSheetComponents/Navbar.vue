@@ -14,7 +14,15 @@
         <div
           class="flex h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-sm sm:text-lg font-bold text-white shadow-lg overflow-hidden"
         >
-          <img src="/ES_New_logo_notext.jpeg" alt="Logo" class="h-full w-full object-cover" />
+          <img
+            src="/ES_New_logo_notext.jpeg"
+            srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w"
+            sizes="(min-width: 640px) 40px, 32px"
+            alt="Educational Society"
+            width="40"
+            height="40"
+            class="h-full w-full object-cover"
+          />
         </div>
         <div class="hidden sm:block">
           <h1

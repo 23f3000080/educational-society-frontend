@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/ES_New_logo_notext.jpeg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/ES_New_logo_notext.jpeg">
-  <link rel="icon" type="image/png" sizes="192x192" href="/ES_New_logo_notext.jpeg">
+  <link rel="icon" type="image/webp" sizes="44x44" href="/ES_New_logo_notext-44.webp">
+  <link rel="icon" type="image/webp" sizes="88x88" href="/ES_New_logo_notext-88.webp">
+  <link rel="icon" type="image/jpeg" href="/ES_New_logo_notext.jpeg">
   <link rel="apple-touch-icon" href="/ES_New_logo_notext.jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -61,22 +61,27 @@
     content="Learn Python, web development and computer skills through practical courses, projects and live learning." />
   <meta name="twitter:image" content="https://www.educationalsociety.in/og-image.png" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3KX5PN3PG"></script>
+  <!-- Load analytics after the initial render to keep third-party work off the critical path. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-E3KX5PN3PG');
+    function loadAnalytics() {
+      if (window.__esAnalyticsLoaded) return;
+      window.__esAnalyticsLoaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-E3KX5PN3PG';
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', 'G-E3KX5PN3PG');
+    }
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
+    } else {
+      window.addEventListener('load', () => window.setTimeout(loadAnalytics, 1500), { once: true });
+    }
   </script>
 
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-
-  <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
 </head>
 
 <body>

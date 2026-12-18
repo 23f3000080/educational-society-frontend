@@ -170,7 +170,13 @@
           <div class="relative h-52 overflow-hidden">
             <img
               :src="course.image"
+              :srcset="course.imageSrcset"
+              sizes="(min-width: 1024px) 33vw, 100vw"
               :alt="course.title"
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
               class="card-image h-full w-full object-cover"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
@@ -298,7 +304,13 @@
         <div class="relative h-56 overflow-hidden">
           <img
             :src="course.image"
+            :srcset="course.imageSrcset"
+            sizes="(min-width: 1024px) 33vw, 100vw"
             :alt="course.title"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
             class="card-image h-full w-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>

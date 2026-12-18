@@ -11,7 +11,7 @@
               <!-- Logo -->
               <div class="flex items-center">
                 <router-link to="/student/dashboard" class="shrink-0 flex items-center">
-                  <img class="h-11 w-11 rounded-full" src="/ES_New_logo_notext.jpeg" alt="Educational Society" />
+                  <img class="h-11 w-11 rounded-full" src="/ES_New_logo_notext.jpeg" srcset="/ES_New_logo_notext-44.webp 44w, /ES_New_logo_notext-88.webp 88w" sizes="44px" alt="Educational Society" width="44" height="44" />
                   <div class="hidden md:block">
                     <span class="ml-2 text-amber-600 dark:text-amber-400 font-semibold text-lg">Educational</span>
                     <span class="ml-1 text-emerald-600 dark:text-emerald-400 font-semibold text-lg">Society</span>

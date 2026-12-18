@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "name": "Educational Society",
+  "url": "https://www.educationalsociety.in/",
+  "description": "Online programming courses, coding resources and learning opportunities for students and beginners.",
+  "discovery": {
+    "llms_txt": "https://www.educationalsociety.in/llms.txt",
+    "sitemap": "https://www.educationalsociety.in/sitemap.xml"
+  },
+  "resources": [
+    {
+      "name": "Courses",
+      "url": "https://www.educationalsociety.in/courses"
+    },
+    {
+      "name": "Free coding bootcamp",
+      "url": "https://www.educationalsociety.in/bootcamp"
+    },
+    {
+      "name": "Contact",
+      "url": "https://www.educationalsociety.in/contact"
+    }
+  ]
+}

@@ -2,87 +2,81 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { getAuth, normalizeRole } from '../utils/auth'
 import { updateMeta } from '../utils/seo'
 import { getCourseBySlug } from '../data/courseCatalog'
-import Home from "../pages/HomePage.vue"
+const Home = () => import("../pages/HomePage.vue")
 import DefaultBase from '../components/base/DefaultBase.vue'
-import About from "../pages/AboutPage.vue"
-import Contact from "../pages/ContactPage.vue"
-import Careers from "../pages/CareersPage.vue"
-import NotesPage from '../pages/NotesPage.vue'
-import YoutubePage from '../pages/YoutubePage.vue'
-import BooksPage from '../pages/BooksPage.vue'
-import SignUpPage from '../pages/SignUpPage.vue'
-import LoginPage from '../pages/LoginPage.vue'
-import ForgotPage from '../pages/ForgotPage.vue'
-import CoursesPage from '../pages/CoursesPage.vue'
-import ExploreCoursePage from '../pages/ExploreCoursePage.vue'
-import TermsPage from '../pages/TermsPage.vue'
-import PrivacyPolicyPage from '../pages/PrivacyPolicyPage.vue'
-import RefundPolicy from '../pages/RefundPolicyPage.vue'
-import ErrorPage from '../pages/ErrorPage.vue'
-import StudentDashboardPage from '../pages/student_temp/StudentDashboardPage.vue'
-import StudentDefaultPage from '../components/student_base/StudentDefaultPage.vue'
-import StudentHomePage from '../pages/student_temp/StudentHomePage.vue'
-import StudentCoursesPage from '../pages/student_temp/StudentCoursesPage.vue'
-import StudentTestsPage from '../pages/student_temp/StudentTestsPage.vue'
-import StudentTestResultsPage from '../pages/student_temp/StudentTestResultsPage.vue'
-import StudentAssignmentsPage from '../pages/student_temp/StudentAssignmentsPage.vue'
-import StudentLiveClassPage from '../pages/student_temp/StudentLiveClassPage.vue'
+const About = () => import("../pages/AboutPage.vue")
+const Contact = () => import("../pages/ContactPage.vue")
+const Careers = () => import("../pages/CareersPage.vue")
+const NotesPage = () => import('../pages/NotesPage.vue')
+const YoutubePage = () => import('../pages/YoutubePage.vue')
+const BooksPage = () => import('../pages/BooksPage.vue')
+const SignUpPage = () => import('../pages/SignUpPage.vue')
+const LoginPage = () => import('../pages/LoginPage.vue')
+const ForgotPage = () => import('../pages/ForgotPage.vue')
+const CoursesPage = () => import('../pages/CoursesPage.vue')
+const ExploreCoursePage = () => import('../pages/ExploreCoursePage.vue')
+const TermsPage = () => import('../pages/TermsPage.vue')
+const PrivacyPolicyPage = () => import('../pages/PrivacyPolicyPage.vue')
+const RefundPolicy = () => import('../pages/RefundPolicyPage.vue')
+const ErrorPage = () => import('../pages/ErrorPage.vue')
+const StudentDashboardPage = () => import('../pages/student_temp/StudentDashboardPage.vue')
+const StudentDefaultPage = () => import('../components/student_base/StudentDefaultPage.vue')
+const StudentHomePage = () => import('../pages/student_temp/StudentHomePage.vue')
+const StudentCoursesPage = () => import('../pages/student_temp/StudentCoursesPage.vue')
+const StudentTestsPage = () => import('../pages/student_temp/StudentTestsPage.vue')
+const StudentTestResultsPage = () => import('../pages/student_temp/StudentTestResultsPage.vue')
+const StudentAssignmentsPage = () => import('../pages/student_temp/StudentAssignmentsPage.vue')
+const StudentLiveClassPage = () => import('../pages/student_temp/StudentLiveClassPage.vue')
 
-import AdminDashboardPage from '../pages/admin_temp/AdminDashboardPage.vue'
-import AdminDefaultPage from '../components/admin_base/AdminDefaultPage.vue'
-
-import AdminCourses from '../composable/admin_comp/Courses.vue'
-import AdminCourseDetail from '../composable/admin_comp/CourseDetail.vue'
-import AdminAssignmentQuestions from '../composable/admin_comp/AssignmentQuestions.vue'
-import AdminUsersPage from '../pages/admin_temp/AdminUsersPage.vue'
-import AdminUserInsightsPage from '../pages/admin_temp/AdminUserInsightsPage.vue'
+const AdminDefaultPage = () => import('../components/admin_base/AdminDefaultPage.vue')
+const AdminDashboardPage = () => import('../pages/admin_temp/AdminDashboardPage.vue')
+const AdminCourses = () => import('../composable/admin_comp/Courses.vue')
+const AdminCourseDetail = () => import('../composable/admin_comp/CourseDetail.vue')
+const AdminAssignmentQuestions = () => import('../composable/admin_comp/AssignmentQuestions.vue')
+const AdminUsersPage = () => import('../pages/admin_temp/AdminUsersPage.vue')
+const AdminUserInsightsPage = () => import('../pages/admin_temp/AdminUserInsightsPage.vue')
 // import AdminAssignmentsPage from '../pages/admin_temp/AssignmentPage.vue/index.js'
-import AdminNotificationsPage from '../pages/admin_temp/AdminNotificationsPage.vue'
-import AdminTestsPage from '../pages/admin_temp/TestsPage.vue'
-import AdminTestResultsPage from '../pages/admin_temp/TestResultsPage.vue'
-import AdminTestQuestions from '../composable/admin_comp/TestQuestions.vue'
-import AdminProfilePage from '../pages/admin_temp/admin_profile_dropdown_temp/AdminProfilePage.vue'
-import AdminSettingsPage from '../pages/admin_temp/admin_profile_dropdown_temp/AdminSettingsPage.vue'
-import AdminManagementPage from '../pages/admin_temp/admin_profile_dropdown_temp/AdminManagementPage.vue'
-import AdminAuditTrailPage from '../pages/admin_temp/admin_profile_dropdown_temp/AdminAuditTrailPage.vue'
-import AdminHelpPage from '../pages/admin_temp/admin_profile_dropdown_temp/AdminHelpPage.vue'
-import AdminLiveClassPage from '../pages/admin_temp/AdminLiveClassPage.vue'
+const AdminNotificationsPage = () => import('../pages/admin_temp/AdminNotificationsPage.vue')
+const AdminTestsPage = () => import('../pages/admin_temp/TestsPage.vue')
+const AdminTestResultsPage = () => import('../pages/admin_temp/TestResultsPage.vue')
+const AdminTestQuestions = () => import('../composable/admin_comp/TestQuestions.vue')
+const AdminProfilePage = () => import('../pages/admin_temp/admin_profile_dropdown_temp/AdminProfilePage.vue')
+const AdminSettingsPage = () => import('../pages/admin_temp/admin_profile_dropdown_temp/AdminSettingsPage.vue')
+const AdminManagementPage = () => import('../pages/admin_temp/admin_profile_dropdown_temp/AdminManagementPage.vue')
+const AdminAuditTrailPage = () => import('../pages/admin_temp/admin_profile_dropdown_temp/AdminAuditTrailPage.vue')
+const AdminHelpPage = () => import('../pages/admin_temp/admin_profile_dropdown_temp/AdminHelpPage.vue')
+const AdminLiveClassPage = () => import('../pages/admin_temp/AdminLiveClassPage.vue')
 import liveClassRoutes from './liveClassRoutes'
 
 // courses details pages
-import python_course from '../pages/courses_details_pages/python_course.vue'
-import sql_course from '../pages/courses_details_pages/sql_course.vue'
-import web_dev_bootcamp_course from '../pages/courses_details_pages/web-dev_bootcamp_course.vue'
-import CheatSheet from '../components/CheatSheetComponents/CheatSheet.vue'
-
-import CertificateGeneratorPage from '../pages/admin_temp/CertificateGeneratorPage.vue'
-
-import MyCertificates from '../pages/student_temp/MyCertificates.vue'
-import CertificateVerify from '../pages/CertificateVerify.vue'
-import CredentialVerify from '../pages/CredentialVerify.vue'
-import CredentialManagementPage from '../pages/admin_temp/CredentialManagementPage.vue'
-
-import AssignmentSubmissions from '../pages/admin_temp/AssignmentSubmissions.vue'
-import Assignment from '../pages/admin_temp/Assignment.vue'
-import AssignmentPage from '../pages/admin_temp/AssignmentPage.vue'
-import AssignmentEachStudentSubmission from '../pages/admin_temp/AssignmentEachStudentSubmission.vue'
-
-import GradeCalculator from '../pages/GradeCalculator.vue'
-
-import PaymentStatus from '../pages/enrollments_temp/PaymentStatus.vue'
-import GameZonePage from '../components/base/gameZone.vue'
-import pythonCompiler from '../components/base/pythonCompiler.vue'
-import scheduleMaker from '../components/base/scheduleMaker.vue'
-import badgeStudio from '../components/base/badgeStudio.vue'
-import idCardGenerator from '../components/base/idCardGenerator.vue'
-import DevelopmentCompiler from '../components/base/develpmentCompiler.vue'
-import BootcampPage from '../pages/BootcampPage.vue'
-import BootcampSuccessPage from '../pages/BootcampSuccessPage.vue'
-import AdminBootcampManagement from '../pages/admin_temp/AdminBootcampManagement.vue'
-import AdminChatbotPage from '../pages/admin_temp/AdminChatbotPage.vue'
-import EmployeeLoginPage from '../pages/EmployeeLoginPage.vue'
-import EmployeePortalPage from '../pages/EmployeePortalPage.vue'
-import AdminHRPage from '../pages/admin_temp/AdminHRPage.vue'
+const python_course = () => import('../pages/courses_details_pages/python_course.vue')
+const sql_course = () => import('../pages/courses_details_pages/sql_course.vue')
+const web_dev_bootcamp_course = () => import('../pages/courses_details_pages/web-dev_bootcamp_course.vue')
+const CheatSheet = () => import('../components/CheatSheetComponents/CheatSheet.vue')
+const CertificateGeneratorPage = () => import('../pages/admin_temp/CertificateGeneratorPage.vue')
+const MyCertificates = () => import('../pages/student_temp/MyCertificates.vue')
+const CertificateVerify = () => import('../pages/CertificateVerify.vue')
+const CredentialVerify = () => import('../pages/CredentialVerify.vue')
+const CredentialManagementPage = () => import('../pages/admin_temp/CredentialManagementPage.vue')
+const AssignmentSubmissions = () => import('../pages/admin_temp/AssignmentSubmissions.vue')
+const Assignment = () => import('../pages/admin_temp/Assignment.vue')
+const AssignmentPage = () => import('../pages/admin_temp/AssignmentPage.vue')
+const AssignmentEachStudentSubmission = () => import('../pages/admin_temp/AssignmentEachStudentSubmission.vue')
+const GradeCalculator = () => import('../pages/GradeCalculator.vue')
+const PaymentStatus = () => import('../pages/enrollments_temp/PaymentStatus.vue')
+const GameZonePage = () => import('../components/base/gameZone.vue')
+const pythonCompiler = () => import('../components/base/pythonCompiler.vue')
+const scheduleMaker = () => import('../components/base/scheduleMaker.vue')
+const badgeStudio = () => import('../components/base/badgeStudio.vue')
+const idCardGenerator = () => import('../components/base/idCardGenerator.vue')
+const DevelopmentCompiler = () => import('../components/base/develpmentCompiler.vue')
+const BootcampPage = () => import('../pages/BootcampPage.vue')
+const BootcampSuccessPage = () => import('../pages/BootcampSuccessPage.vue')
+const AdminBootcampManagement = () => import('../pages/admin_temp/AdminBootcampManagement.vue')
+const AdminChatbotPage = () => import('../pages/admin_temp/AdminChatbotPage.vue')
+const EmployeeLoginPage = () => import('../pages/EmployeeLoginPage.vue')
+const EmployeePortalPage = () => import('../pages/EmployeePortalPage.vue')
+const AdminHRPage = () => import('../pages/admin_temp/AdminHRPage.vue')
 
 const routes = [
   {
