@@ -62,7 +62,7 @@
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                 </span>
-                <span class="text-xs font-medium tracking-wider text-white/80 uppercase">New session admissions open - 2026</span>
+                <span class="text-xs font-medium tracking-wider text-white/80 uppercase">New session admissions open - 2027</span>
                 <span class="ml-1 text-xs text-white/40">✨</span>
               </div>
             </transition>

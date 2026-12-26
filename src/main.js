@@ -15,4 +15,9 @@ initializeDarkMode()
 const app = createApp(App)
 app.use(router)
 app.use(MotionPlugin)
-app.mount('#app')
+app.mount('#app-root')
+
+// Signal the Quantum Portal loader to exit
+if (typeof window.__ES_APP_READY__ === 'function') {
+  window.__ES_APP_READY__()
+}

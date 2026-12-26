@@ -12,40 +12,30 @@
 
   <!-- Primary SEO -->
   <meta
-  name="description"
-  content="Learn Python, web development and computer skills with practical online courses for students, beginners and job seekers at Educational Society."
+    name="description"
+    content="Learn Python, web development and computer skills with practical online courses for students, beginners and job seekers at Educational Society."
   >
-
   <meta
-  name="keywords"
-  content="Educational Society, online coding courses, Python programming course, web development course, computer education, AI courses for students"
+    name="keywords"
+    content="Educational Society, online coding courses, Python programming course, web development course, computer education, AI courses for students"
   />
-
   <meta name="author" content="Educational Society">
-
   <meta name="googlebot" content="index,follow">
   <meta name="application-name" content="Educational Society">
-
   <meta name="mobile-web-app-capable" content="yes">
-  <!-- apple mobile support -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Educational Society">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <link rel="canonical" href="https://www.educationalsociety.in/" />
   <meta name="robots" content="index,follow">
-
-  <meta name="theme-color" content="#180729" />
-
+  <meta name="theme-color" content="#180729">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
-
   <meta property="og:title" content="Educational Society | Online Coding and Computer Courses" />
-  <meta
-  property="og:description"
-  content="Learn Python, web development and computer skills through practical courses, projects and live learning.">
+  <meta property="og:description" content="Learn Python, web development and computer skills through practical courses, projects and live learning.">
   <meta property="og:url" content="https://www.educationalsociety.in/" />
   <meta property="og:site_name" content="Educational Society" />
   <meta property="og:image" content="https://www.educationalsociety.in/og-image.png" />
@@ -57,40 +47,491 @@
   <meta name="twitter:site" content="@Educationacr79" />
   <meta name="twitter:creator" content="@Educationacr79" />
   <meta name="twitter:title" content="Educational Society | Online Coding and Computer Courses" />
-  <meta name="twitter:description"
-    content="Learn Python, web development and computer skills through practical courses, projects and live learning." />
+  <meta name="twitter:description" content="Learn Python, web development and computer skills through practical courses, projects and live learning." />
   <meta name="twitter:image" content="https://www.educationalsociety.in/og-image.png" />
 
-  <!-- Load analytics after the initial render to keep third-party work off the critical path. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    function loadAnalytics() {
-      if (window.__esAnalyticsLoaded) return;
-      window.__esAnalyticsLoaded = true;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-E3KX5PN3PG';
-      document.head.appendChild(script);
-      gtag('js', new Date());
-      gtag('config', 'G-E3KX5PN3PG');
-    }
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
-    } else {
-      window.addEventListener('load', () => window.setTimeout(loadAnalytics, 1500), { once: true });
-    }
-  </script>
+  <!-- ================= QUANTUM PORTAL LOADER STYLES ================= -->
+  <style>
+    #app { min-height: 100vh; }
 
+    /* ---------- SHELL ---------- */
+    .qp-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #05040a;
+      color: #fff;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.7s ease;
+    }
+    .qp-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ---------- DEEP SPACE BACKDROP ---------- */
+    .qp-loader__space {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, #1a0b3a 0%, #0a0620 45%, #05040a 100%);
+    }
+    .qp-loader__space::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1.5px 1.5px at 60% 70%, rgba(196,181,253,.8), transparent),
+        radial-gradient(1px 1px at 35% 85%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1px 1px at 90% 60%, rgba(125,211,252,.6), transparent),
+        radial-gradient(1.5px 1.5px at 10% 75%, rgba(240,171,252,.6), transparent);
+      animation: qpTwinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes qpTwinkle {
+      0%   { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* ---------- CANVAS (particles + portal) ---------- */
+    .qp-loader__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ---------- CENTER LOGO LOCKUP ---------- */
+    .qp-loader__center {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      padding: 0 24px;
+      will-change: transform, opacity;
+    }
+
+    .qp-loader__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .qp-loader__title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: linear-gradient(100deg, #c4b5fd, #f0abfc 45%, #7dd3fc);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: qpGradShift 4s ease infinite;
+    }
+    @keyframes qpGradShift {
+      0%, 100% { background-position: 0% center; }
+      50%      { background-position: 100% center; }
+    }
+    .qp-loader__tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      font-weight: 600;
+    }
+
+    /* ---------- BOTTOM HUD (progress + status) ---------- */
+    .qp-loader__hud {
+      position: absolute;
+      left: 50%;
+      bottom: 48px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: min(320px, 80vw);
+    }
+
+    .qp-loader__progress {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+    .qp-loader__progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c5cff, #e879f9 50%, #22d3ee);
+      box-shadow: 0 0 14px rgba(232, 121, 249, .7);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .qp-loader__status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.6);
+      letter-spacing: 0.04em;
+    }
+    .qp-loader__status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, .7);
+      animation: qpStatusPulse 1.6s infinite;
+    }
+    @keyframes qpStatusPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(34,211,238,.7); }
+      70%  { box-shadow: 0 0 0 10px rgba(34,211,238,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,211,238,0); }
+    }
+    .qp-loader__percent {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #fff;
+      min-width: 38px;
+      text-align: right;
+    }
+
+    /* ---------- PORTAL FLASH (exit transition) ---------- */
+    .qp-loader__flash {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(196,181,253,.6) 30%, transparent 60%);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qp-loader.is-exiting .qp-loader__flash {
+      opacity: 1;
+      transform: scale(2.4);
+    }
+    .qp-loader.is-exiting .qp-loader__center,
+    .qp-loader.is-exiting .qp-loader__hud {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .qp-loader.is-exiting .qp-loader__center { transform: translateY(-10px) scale(0.9); }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .qp-loader__space::before,
+      .qp-loader__title,
+      .qp-loader__status-dot {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
   <div id="app">
-    <main>
-      <h1>Build Your Future with the Right Education</h1>
-      <p>Explore practical online coding courses and learning resources for students and beginners at Educational Society.</p>
-    </main>
+    <!-- ================= QUANTUM PORTAL LOADER ================= -->
+    <div class="qp-loader" id="qp-loader" role="status" aria-live="polite" aria-label="Loading website">
+      <div class="qp-loader__space" aria-hidden="true"></div>
+      <canvas class="qp-loader__canvas" id="qp-canvas" aria-hidden="true"></canvas>
+
+      <div class="qp-loader__center">
+        <div class="qp-loader__brand">
+          <span class="qp-loader__title">Educational Society</span>
+          <span class="qp-loader__tagline">Learn · Build · Grow</span>
+        </div>
+      </div>
+
+      <div class="qp-loader__hud">
+        <div class="qp-loader__progress" aria-hidden="true">
+          <div class="qp-loader__progress-fill" id="qp-progress-fill"></div>
+        </div>
+        <div class="qp-loader__status-row">
+          <span class="qp-loader__status-dot" aria-hidden="true"></span>
+          <span id="qp-status-text">Initializing quantum core</span>
+          <span class="qp-loader__percent" id="qp-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="qp-loader__flash" aria-hidden="true"></div>
+    </div>
+
+    <!-- Vue mounts here -->
+    <div id="app-root"></div>
   </div>
+
+  <!-- ================= QUANTUM PORTAL SCRIPT ================= -->
+  <script>
+    (function () {
+      const loader   = document.getElementById('qp-loader');
+      const canvas   = document.getElementById('qp-canvas');
+      const fill     = document.getElementById('qp-progress-fill');
+      const statusEl = document.getElementById('qp-status-text');
+      const pctEl    = document.getElementById('qp-percent');
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minimumDisplayMs = 1600;
+      const loaderStartedAt = performance.now();
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width  = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width  = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      /* =========================================================
+         PARTICLE CONSTELLATION
+         Particles drift in, then converge toward center to form
+         a soft glowing "core" — the portal.
+      ========================================================= */
+      const PARTICLE_COUNT = W < 640 ? 60 : 110;
+      const particles = [];
+      const palette = [
+        [124, 92, 255],   // violet
+        [232, 121, 249],  // fuchsia
+        [34, 211, 238],   // cyan
+        [251, 113, 133],  // pink
+        [196, 181, 253],  // lavender
+      ];
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 180 + Math.random() * Math.max(W, H) * 0.5;
+        particles.push({
+          // start scattered around the edges
+          x: W / 2 + Math.cos(angle) * radius,
+          y: H / 2 + Math.sin(angle) * radius,
+          // target near center (portal core)
+          tx: W / 2 + (Math.random() - 0.5) * 40,
+          ty: H / 2 + (Math.random() - 0.5) * 40,
+          // drift velocity (for ambient motion)
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: 1.2 + Math.random() * 2.2,
+          color: palette[(Math.random() * palette.length) | 0],
+          // convergence progress 0..1 (eased)
+          t: 0,
+          speed: 0.004 + Math.random() * 0.006,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: 0.4 + Math.random() * 0.6,
+        });
+      }
+
+      let rafId = null;
+      let startTime = performance.now();
+
+      function draw(now) {
+        const elapsed = (now - startTime) / 1000;
+
+        // ---- clear with soft trail ----
+        ctx.fillStyle = 'rgba(5, 4, 10, 0.35)';
+        ctx.fillRect(0, 0, W, H);
+
+        // ---- portal core glow (grows over time) ----
+        const corePulse = 0.5 + 0.5 * Math.sin(elapsed * 1.6);
+        const coreRadius = 70 + corePulse * 26;
+        const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, coreRadius * 3);
+        grad.addColorStop(0,    `rgba(196, 181, 253, ${0.32 + corePulse * 0.12})`);
+        grad.addColorStop(0.35, `rgba(124, 92, 255, 0.18)`);
+        grad.addColorStop(0.7,  `rgba(192, 38, 211, 0.08)`);
+        grad.addColorStop(1,    'rgba(5, 4, 10, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(W/2, H/2, coreRadius * 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // ---- draw & update particles ----
+        for (const p of particles) {
+          // ease convergence toward target
+          p.t = Math.min(1, p.t + p.speed);
+          const ease = 1 - Math.pow(1 - p.t, 3); // ease-out cubic
+
+          // ambient drift (only while still far from center)
+          const driftAmp = (1 - ease) * 18;
+          const driftX = Math.sin(elapsed * 0.7 + p.phase) * driftAmp;
+          const driftY = Math.cos(elapsed * 0.6 + p.phase) * driftAmp;
+
+          // interpolate between start (edge) and target (center)
+          const targetX = p.x + (p.tx - p.x) * ease + driftX;
+          const targetY = p.y + (p.ty - p.y) * ease + driftY;
+
+          // Current position is computed fresh each frame from original scatter
+          const cx = p.x + (p.tx - p.x) * ease + driftX;
+          const cy = p.y + (p.ty - p.y) * ease + driftY;
+
+          // twinkle alpha
+          const alpha = (p.twinkle * (0.5 + 0.5 * Math.sin(elapsed * 2 + p.phase)))
+                        * (0.4 + 0.6 * ease);
+
+          // glowing dot
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${alpha})`;
+          ctx.shadowColor = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${alpha})`;
+          ctx.shadowBlur = 12;
+          ctx.arc(cx, cy, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // ---- faint connecting lines near center (constellation feel) ----
+        const near = particles.filter(p => p.t > 0.55);
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < near.length; i++) {
+          for (let j = i + 1; j < near.length; j++) {
+            const a = near[i], b = near[j];
+            const dx = a.tx - b.tx, dy = a.ty - b.ty;
+            const d = Math.hypot(dx, dy);
+            if (d < 90) {
+              const alpha = (1 - d / 90) * 0.16;
+              ctx.strokeStyle = `rgba(196, 181, 253, ${alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(a.tx, a.ty);
+              ctx.lineTo(b.tx, b.ty);
+              ctx.stroke();
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(draw);
+      }
+
+      if (!reduced) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        // static fallback: just paint the core glow once
+        ctx.fillStyle = 'rgba(5,4,10,1)';
+        ctx.fillRect(0, 0, W, H);
+        const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, 220);
+        g.addColorStop(0, 'rgba(124,92,255,0.35)');
+        g.addColorStop(1, 'rgba(5,4,10,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      /* =========================================================
+         PROGRESS SIMULATION
+         We don't know real load %, so we ease toward 90%,
+         then snap to 100% when Vue signals readiness.
+      ========================================================= */
+      let progress = 0;
+      let target = 0;
+      let progressRAF = null;
+
+      const statusMessages = [
+        [0,   'Initializing quantum core'],
+        [22,  'Syncing course modules'],
+        [45,  'Warming up the classroom'],
+        [68,  'Assembling the portal'],
+        [86,  'Almost there'],
+        [97,  'Welcome aboard'],
+      ];
+
+      function updateStatus(p) {
+        let msg = statusMessages[0][1];
+        for (const [threshold, text] of statusMessages) {
+          if (p >= threshold) msg = text;
+        }
+        if (statusEl.textContent !== msg) statusEl.textContent = msg;
+      }
+
+      function tickProgress() {
+        // ease toward target
+        progress += (target - progress) * 0.08;
+        if (progress > 99.5 && target >= 100) progress = 100;
+
+        fill.style.width = progress + '%';
+        pctEl.textContent = Math.round(progress) + '%';
+        updateStatus(progress);
+
+        if (progress < 99.9) {
+          progressRAF = requestAnimationFrame(tickProgress);
+        }
+      }
+
+      // Simulated organic load curve
+      function simulateLoad() {
+        // bump target progressively
+        target = Math.min(90, target + 8 + Math.random() * 12);
+        if (target < 90) setTimeout(simulateLoad, 160 + Math.random() * 140);
+      }
+      simulateLoad();
+      progressRAF = requestAnimationFrame(tickProgress);
+
+      /* =========================================================
+         HIDE / EXIT
+         Vue calls window.__ES_APP_READY__() when mounted.
+      ========================================================= */
+      let exited = false;
+      let hideScheduled = false;
+      function hideLoader() {
+        if (exited) return;
+        const remainingMs = minimumDisplayMs - (performance.now() - loaderStartedAt);
+        if (remainingMs > 0) {
+          if (!hideScheduled) {
+            hideScheduled = true;
+            window.setTimeout(() => {
+              hideScheduled = false;
+              hideLoader();
+            }, remainingMs);
+          }
+          return;
+        }
+        exited = true;
+
+        // snap progress to 100%
+        target = 100;
+        progress = 100;
+        fill.style.width = '100%';
+        pctEl.textContent = '100%';
+        statusEl.textContent = 'Welcome aboard';
+
+        // brief hold, then portal flash + fade
+        setTimeout(() => {
+          loader.classList.add('is-exiting');
+          setTimeout(() => {
+            loader.classList.add('is-hidden');
+            if (rafId) cancelAnimationFrame(rafId);
+            if (progressRAF) cancelAnimationFrame(progressRAF);
+            setTimeout(() => loader.remove(), 800);
+          }, 420);
+        }, 260);
+      }
+
+      window.__ES_APP_READY__ = hideLoader;
+
+      // Fallbacks
+      window.setTimeout(hideLoader, 6000);
+      window.addEventListener('load', () => window.setTimeout(hideLoader, 500));
+    })();
+  </script>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

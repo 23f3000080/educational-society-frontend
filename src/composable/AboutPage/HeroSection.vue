@@ -215,29 +215,15 @@
         </p>
       </div>
 
-      <div class="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Big feature card -->
-        <figure class="group relative col-span-1 overflow-hidden rounded-[1.75rem] shadow-lg shadow-slate-900/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl sm:col-span-2 sm:rounded-[2rem] lg:col-span-1 lg:row-span-2">
-          <div class="relative h-72 overflow-hidden sm:h-full sm:min-h-[420px]">
-            <img :src="gallery[0].img" :alt="gallery[0].alt" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+      <div class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <figure v-for="item in gallery" :key="item.title" class="group overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white/80 shadow-lg shadow-slate-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-[2rem] dark:border-slate-700/70 dark:bg-slate-900/60">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
+            <img :src="item.img" :alt="item.alt" class="h-full w-full object-contain" loading="lazy" />
           </div>
-          <figcaption class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
-            <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-cyan-200 sm:text-[10px] sm:tracking-[0.22em]">{{ gallery[0].tag }}</span>
-            <h3 class="mt-1 text-xl font-black tracking-tight sm:mt-1.5 sm:text-2xl">{{ gallery[0].title }}</h3>
-            <p class="mt-1.5 max-w-sm text-[13px] text-white/80 sm:mt-2 sm:text-sm">{{ gallery[0].desc }}</p>
-          </figcaption>
-        </figure>
-
-        <!-- Smaller cards -->
-        <figure v-for="item in gallery.slice(1)" :key="item.title" class="group relative overflow-hidden rounded-[1.75rem] shadow-lg shadow-slate-900/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl sm:rounded-[2rem]">
-          <div class="relative h-52 overflow-hidden sm:h-64">
-            <img :src="item.img" :alt="item.alt" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
-          </div>
-          <figcaption class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+          <figcaption class="p-5 sm:p-6">
             <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.22em]" :class="item.tagColor">{{ item.tag }}</span>
-            <h3 class="mt-1 text-lg font-black tracking-tight sm:mt-1.5 sm:text-xl">{{ item.title }}</h3>
+            <h3 class="mt-1 text-lg font-black tracking-tight text-slate-900 sm:mt-1.5 sm:text-xl dark:text-white">{{ item.title }}</h3>
+            <p v-if="item.desc" class="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">{{ item.desc }}</p>
           </figcaption>
         </figure>
       </div>
@@ -311,23 +297,23 @@ const values = [
 
 const gallery = [
   {
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&auto=format&fit=crop&q=75",
-    alt: "Students studying together in a small group session",
+    img: "https://curlywave-media-assets.s3.eu-north-1.amazonaws.com/curlywave_store/images/about_page_img1.png",
+    alt: "Educational Society learning experience, image 1",
     tag: "Focused Learning",
     title: "Small Batch Sessions",
     desc: "Close-knit classes with direct mentor attention so no learner gets left behind.",
     tagColor: "text-cyan-200",
   },
   {
-    img: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format&fit=crop&q=75",
-    alt: "Teacher guiding a student one-on-one in a classroom",
+    img: "https://curlywave-media-assets.s3.eu-north-1.amazonaws.com/curlywave_store/images/about_page_img2.png",
+    alt: "Educational Society learning experience, image 2",
     tag: "Mentorship",
     title: "One-on-One Guidance",
     tagColor: "text-amber-200",
   },
   {
-    img: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&auto=format&fit=crop&q=75",
-    alt: "Indian students collaborating in a classroom",
+    img: "https://curlywave-media-assets.s3.eu-north-1.amazonaws.com/curlywave_store/images/about_page_img3.png",
+    alt: "Educational Society learning experience, image 3",
     tag: "Community",
     title: "Peer-to-Peer Growth",
     tagColor: "text-teal-200",
