@@ -1125,7 +1125,7 @@ const notices = ref([
     type: "Course",
     title: "New Full Stack Web Development Bootcamp",
     description: "Enroll in our new Full Stack Web Development course. Learn HTML, CSS, JavaScript, Flask, and database design.",
-    date: "4 July 2026",
+    date: "Starts From: 05 Jan 2027",
     cta: "Enroll Now",
     link: "/signup"
   },
@@ -1133,7 +1133,7 @@ const notices = ref([
     type: "Course",
     title: "Python Programming for Beginners",
     description: "Learn the fundamentals of Python programming. Perfect for students new to coding. Enroll now!",
-    date: "20 July 2026",
+    date: "Starts From: 15 Jan 2027",
     cta: "Enroll Now",
     link: "/signup"
   },
@@ -1141,7 +1141,7 @@ const notices = ref([
     type: "Course",
     title: "SQL and Database Management",
     description: "Learn the fundamentals of SQL and database management. Perfect for students new to backend development. Enroll now!",
-    date: "23 July 2026",
+    date: "Starts From: 17 Jan 2027",
     cta: "Enroll Now",
     link: "/signup"
   },
