@@ -1,4 +1,5 @@
 <template>
+  <NewYearCelebration />
   <router-view />
   <!-- <GlobalLoader /> -->
   <GlobalChatbot 
@@ -43,6 +44,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router' // If using Vue Router
 // import InstallPopup from './pages/AppInstall.vue'
 
+import NewYearCelebration from './components/base/NewYearCelebration.vue'
 import GlobalChatbot from './components/base/GlobalChatbot.vue'
 import GlobalLoader from './components/base/GlobalLoader.vue'
 
